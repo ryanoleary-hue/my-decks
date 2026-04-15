@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Marketplace de BNB - Guía Detallada para Consultores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(19, 19, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(74, 242, 200, 0.2); }
+        .glow-text { text-shadow: 0 0 10px rgba(74, 242, 200, 0.5); }
+        .glow-border { box-shadow: 0 0 15px rgba(74, 242, 200, 0.2); border: 1px solid #4AF2C8; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        .nav-link.active { background-color: rgba(74, 242, 200, 0.1); border-left: 4px solid #4AF2C8; color: #4AF2C8; }
+        .demo-step { border-left: 2px solid #4AF2C8; padding-left: 1rem; margin-bottom: 1.5rem; position: relative; }
+        .demo-step::before { content: ''; position: absolute; left: -0.4rem; top: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #4AF2C8; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-72 bg-darknavy border-r border-gray-800 flex flex-col h-full z-10 flex-shrink-0">
+        <div class="p-6 border-b border-gray-800 flex flex-col items-start gap-4">
+            <img src="BNB Logo.png" alt="BNB Logo" class="h-10 object-contain" onerror="this.src='BNB LOGO BLUE.png'; this.onerror=function(){this.style.display='none';}">
+            <div>
+                <h1 class="text-2xl font-bold text-white leading-tight"><span class="text-cyber uppercase">Soluciones</span> Marketplace</h1>
+                <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Capacitación para Consultores</p>
+            </div>
+        </div>
+        <div class="overflow-y-auto flex-grow p-4 space-y-2">
+            <a href="#intro" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition active"><i class="fas fa-home w-5 text-cyber"></i> Introducción a las Apps de BNB y WD</a>
+            
+            <p class="text-xs font-semibold text-gray-500 uppercase mt-6 mb-2 px-4">Suite de Inteligencia RRHH</p>
+            <a href="#goal-assistant" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-bullseye w-5 text-cyber"></i> Goal Assistant</a>
+            <a href="#tlm" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-graduation-cap w-5 text-cyber"></i> Training Lifecycle Manager</a>
+            <a href="#attrition" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-chart-pie w-5 text-cyber"></i> Attrition Insights</a>
+            <a href="#fundae" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-file-signature w-5 text-cyber"></i> Training Record Manager (Fundae)</a>
+            
+            <p class="text-xs font-semibold text-gray-500 uppercase mt-6 mb-2 px-4">Suite PSA</p>
+            <a href="#daytrack" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-calendar-day w-5 text-cyber"></i> DayTrack for Projects</a>
+
+            <p class="text-xs font-semibold text-gray-500 uppercase mt-6 mb-2 px-4">Suite Financiera</p>
+            <a href="#intercompany" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-exchange-alt w-5 text-cyber"></i> Intercompany Invoice Automation</a>
+            <a href="#vat" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-plus-square w-5 text-cyber"></i> VAT Accruals Automation</a>
+            <a href="#factoring" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-sync-alt w-5 text-cyber"></i> Invoice Factoring Automation</a>
+            <a href="#po-change" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-file-invoice-dollar w-5 text-cyber"></i> PO Change Request</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto bg-navy scroll-smooth relative" id="main-container">
+        
+        <!-- Introduction Section -->
+        <section id="intro" class="min-h-screen p-10 pb-20 border-b border-gray-800 flex flex-col justify-center relative bg-gradient-to-br from-navy to-[#0a0a1f]">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="flex flex-col items-center text-center mb-16">
+                    <div class="flex items-center justify-center gap-10 mb-10 bg-cardbg px-10 py-6 rounded-2xl glow-border shadow-2xl">
+                        <img src="BNB Logo.png" alt="BNB Logo" class="h-16 object-contain" onerror="this.src='BNB LOGO BLUE.png'; this.onerror=function(){this.src='https://via.placeholder.com/150x50/06061D/4AF2C8?text=BNB';};">
+                        <div class="h-16 w-px bg-gray-700"></div>
+                        <img src="WorkdayLogo.png" alt="Workday Logo" class="h-16 object-contain rounded-xl" onerror="this.src='BOW App.jpg'; this.onerror=function(){this.src='https://via.placeholder.com/150x50/06061D/4AF2C8?text=Workday';};">
+                    </div>
+                    <h2 class="text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+                        Think Human, <span class="text-cyber glow-text">Work Digital</span>
+                    </h2>
+                    <div class="text-lg text-gray-300 font-light max-w-4xl mx-auto leading-relaxed space-y-6">
+                        <p>
+                            Desbloqueamos el valor de las empresas a través de la automatización inteligente. Localizamos el "caos intermedio” de los procesos corporativos (llenos de hojas de cálculo manuales y sistemas desconectados) y lo reemplazamos con flujos de trabajo seguros y automatizados de forma nativa dentro de Workday.
+                        </p>
+                        
+                        <div class="bg-cardbg/50 p-6 rounded-xl border border-gray-800 text-left shadow-inner">
+                            <ul class="space-y-4 text-base text-gray-300">
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-lightbulb text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Nuestra experiencia en consultoría</strong> nos ha brindado un profundo conocimiento de las necesidades de los clientes y las brechas de la plataforma.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-brain text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Desde 2019</strong>, hemos estado invirtiendo en Machine Learning, mejorando las soluciones de Workday con insights impulsados por IA.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-handshake text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Nos unimos al programa Built on Workday</strong> para aprovechar esta experiencia y crear aplicaciones nativas en Workday que se integren perfectamente con la plataforma.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-rocket text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Nuestras aplicaciones están diseñadas para ampliar las capacidades de Workday</strong>, abordando brechas clave de funcionalidad y mejorando la experiencia del usuario.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-2xl text-center hover:-translate-y-2 transition-transform duration-300 border-t-4 border-t-cyber">
+                        <i class="fas fa-award text-4xl text-cyber mb-4"></i>
+                        <h3 class="text-3xl font-bold text-white mb-2">Más de 20 Años</h3>
+                        <p class="text-sm text-gray-400 uppercase tracking-widest">De Experiencia en Consultoría</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center hover:-translate-y-2 transition-transform duration-300 border-t-4 border-t-cyber">
+                        <i class="fas fa-handshake text-4xl text-cyber mb-4"></i>
+                        <h3 class="text-3xl font-bold text-white mb-2">Desde 2016</h3>
+                        <p class="text-sm text-gray-400 uppercase tracking-widest">Socio de Confianza de Workday</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center hover:-translate-y-2 transition-transform duration-300 border-t-4 border-t-cyber">
+                        <i class="fas fa-cubes text-4xl text-cyber mb-4"></i>
+                        <h3 class="text-3xl font-bold text-white mb-2">9 Apps Nativas</h3>
+                        <p class="text-sm text-gray-400 uppercase tracking-widest">En Workday Marketplace</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-cardbg border border-gray-800 rounded-2xl p-8 flex items-start gap-6 shadow-lg">
+                    <div class="w-16 h-16 rounded-full bg-cyber/10 flex items-center justify-center flex-shrink-0 border border-cyber/30">
+                        <i class="fas fa-globe text-2xl text-cyber"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Alcance global,  conocimiento especializado.</h4>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            Especializados en Servicios, AMS, Innovación y Workday Extend, ofrecemos soluciones impactantes y a medida en toda EMEA y América Latina. Desarrollamos sobre la plataforma Workday para garantizar que nuestros clientes experimenten cero riesgos de integración, seguridad empresarial heredada y una adopción de usuario fluida.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 1: Goal Assistant -->
+        <section id="goal-assistant" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Goal Assistant Logo.png" alt="Goal Assistant" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=GA'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Goal Assistant</h2>
+                        <p class="text-xl text-cyber">Alineación y Refinamiento Impulsados por IA</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <!-- Left Col -->
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core HCM, Talent Optimization</li>
+                                <li><strong class="text-white">Req. Externos:</strong> LLM API Key (OpenAI, Azure, Gemini)</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Mánagers que supervisan grandes equipos, luchando con la redacción manual de objetivos durante las revisiones de desempeño.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Tranquilidad para IT</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Modelo BYOK:</strong> Aprovecha el contrato de IA empresarial existente del cliente para garantizar que los datos permanezcan en su entorno.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Sin PII:</strong> La app aplica una estricta minimización de datos. Solo envía el texto del objetivo, el Perfil de Puesto y el nivel de gestión.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Implementación:</strong> Menos de 5 horas para salir en vivo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Center/Right Col -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-clock text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Ahorro de Tiempo</h4>
+                                <p class="text-xs text-gray-400">Automatiza la redacción tediosa, liberando a los mánagers para que puedan asesorar a su equipo.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-chess-knight text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Alineación Estratégica</h4>
+                                <p class="text-xs text-gray-400">Obliga a que los objetivos individuales se vinculen directamente con los objetivos de la empresa.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-tasks text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Espacio Multiobjetivo</h4>
+                                <p class="text-xs text-gray-400">Los usuarios cargan y editan múltiples objetivos en una sola transacción unificada.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB Goal Assistant</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Creación</td><td class="px-6 py-4">Entrada manual desde cero.</td><td class="px-6 py-4">Motor GenAI redacta objetivos SMART/OKR a partir de notas.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Control de Calidad</td><td class="px-6 py-4">Ninguno; los objetivos se envían tal cual.</td><td class="px-6 py-4">Puntuación de Calidad en tiempo real y sugerencias de mejora.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Eficiencia del Mánager</td><td class="px-6 py-4">Aprobaciones individuales una por una.</td><td class="px-6 py-4">Gestión masiva para revisar y actualizar los objetivos de todo el equipo.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: Goal Assistant</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. El Inicio del Manager</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Inicie sesión como mánager. Utilice la tarea 'Start Performance Review for Employee'.</p>
+                        <p class="text-sm text-gray-300 italic">"Seleccionamos al empleado, elegimos la plantilla y definimos las fechas del período. Dado que la aplicación está configurada directamente en este proceso de negocio (BP), enviar esta tarea la enruta instantáneamente a la bandeja de entrada del empleado."</p>
+                    </div>
+
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">2. La Solicitud del Empleado (Magia GenAI)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Cambie a la vista del Empleado. Abra la tarea de establecimiento de objetivos. Use el asistente de IA para redactar un nuevo objetivo y seleccione un Objetivo Organizacional.</p>
+                        <p class="text-sm text-gray-300 italic">"Observe cómo la IA extrae el contexto esencial—como el Perfil de Puesto, nivel de gestión y objetivos anteriores—para crear instantáneamente un objetivo SMART u OKR altamente relevante que se alinea perfectamente con la estrategia de alto nivel."</p>
+                    </div>
+
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">3. La Revisión del Mánager (Puntuación de Calidad)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Vuelva a la bandeja de entrada del Mánager. Haga clic en el objetivo propuesto y presione 'Review'.</p>
+                        <p class="text-sm text-gray-300 italic">"Workday estándar acepta cualquier texto. Goal Assistant le brinda un Puntaje de Calidad específico y una lista de verificación basada en el marco SMART. Vea cómo el mánager puede aplicar instantáneamente las sugerencias de mejora de la IA para elevar el objetivo antes de la aprobación final."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">4. El Dashboard de Administración (Visión Corporativa)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Navegue a la tarea 'Goal Assistant Batch Review'.</p>
+                        <p class="text-sm text-gray-300 italic">"Para los Talent Managers, este panel extrae 'temas naturales' y agrega métricas de calidad de los objetivos (baja, media, alta) en toda la organización. Permite a los líderes identificar departamentos específicos que necesitan formación y capacitación adicional."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Se comparten los datos personales del empleado con los modelos de IA? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. La aplicación sigue una política estricta de minimización de datos. No se envía Información de Identificación Personal (PII). Solo envía el texto específico del objetivo, el Perfil de Puesto y el Nivel de Gestión para que la IA pueda adaptar la complejidad y el tono.</p>
+                    </details>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿El mánager tiene la aprobación final sobre los objetivos creados con IA? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Sí. La aplicación utiliza un evento de aprobación estándar de Workday. Los mánagers deben revisar, editar y, en última instancia, aprobar o denegar cualquier objetivo generado por IA antes de que se vuelvan oficiales.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Podemos personalizar los criterios que utiliza la IA para evaluar los objetivos? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Sí. Los administradores pueden alternar entre marcos de trabajo estándar (por ejemplo, S.M.A.R.T. u OKR) y definir instrucciones de validación personalizadas para guiar la metodología y tono de la IA.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 2: Training Lifecycle Manager -->
+        <section id="tlm" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+             <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Training Lifecycle Manager Logo.png" alt="Training Lifecycle Manager" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=TLM'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Training Lifecycle Manager</h2>
+                        <p class="text-xl text-cyber">Cerrando la Brecha Entre Formación y Finanzas</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core HCM, Learning</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Organizaciones que dependen de hojas de cálculo para rastrear solicitudes de formación "fuera de catálogo" frente a presupuestos fiscales estrictos.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-wallet text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Control Absoluto</h4>
+                                <p class="text-xs text-gray-400">Evita sobrecostes mostrando fondos comprometidos/bloqueados antes de la aprobación.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-file-excel text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Adiós Hojas de Cálculo</h4>
+                                <p class="text-xs text-gray-400">Automatiza el cálculo de costes para peticiones ad hoc específicas 'fuera de catálogo'.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-clipboard-check text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Listo para Auditoría</h4>
+                                <p class="text-xs text-gray-400">El ciclo de vida centralizado crea una trazabilidad perfecta para regulaciones regionales.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB TLM</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Visibilidad del Presupuesto</td><td class="px-6 py-4">Rastrea la finalización, no el consumo financiero.</td><td class="px-6 py-4">Gráfico de Cascada en tiempo real (Consumido/Bloqueado).</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Toma de Decisiones</td><td class="px-6 py-4">Aprobación lineal basada en jerarquía.</td><td class="px-6 py-4">Centro de Arbitraje para simulaciones de presupuesto "What-If".</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: Training Lifecycle Manager</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. La Experiencia del Empleado (La Solicitud)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Inicie sesión como empleado. Vaya al Learning Hub -> Pestaña Personal. Haga clic en 'Request Training Need'.</p>
+                        <p class="text-sm text-gray-300 italic">"Workday estándar maneja bien el catálogo de cursos, pero ¿qué pasa con las solicitudes externas? Al marcar la casilla 'Out of Catalog', el empleado puede capturar instantáneamente costos estimados, detalles del proveedor y moneda para alimentar el presupuesto."</p>
+                    </div>
+
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">2. La Experiencia del Mánager (La Supervisión)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Cambie a la bandeja de entrada del mánager. Muestre también la tarea 'Request Training Need for Target'.</p>
+                        <p class="text-sm text-gray-300 italic">"El mánager recibe la solicitud al instante. No solo está aprobando un curso; lo está priorizando. Incluso puede generar solicitudes masivas en nombre de todo un equipo basándose en perfiles de puesto u organizaciones específicas."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">3. La Experiencia del Administrador (El "Momento Mágico")</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Inicie sesión como Administrador de Formación. Abra 'TLM Admin Hub'. Haga clic en 'Go to Arbitration'.</p>
+                        <p class="text-sm text-gray-300 italic">"Aquí es donde ocurre la magia. Este es su Gráfico de Cascada en tiempo real del presupuesto: Total, Consumido, Bloqueado y Restante. Antes de gastar un dólar, los administradores pueden ejecutar simulaciones 'What-If' sobre las solicitudes pendientes para ver el impacto financiero exacto."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Maneja la aplicación solicitudes tanto dentro como fuera del catálogo? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Sí. Los empleados pueden solicitar cursos estándar del catálogo o marcar la casilla 'Fuera de catálogo' para capturar manualmente costos estimados, detalles del proveedor y monedas preferidas para necesidades ad hoc.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Cómo simula el Centro de Arbitraje los impactos presupuestarios? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Los administradores pueden seleccionar múltiples solicitudes pendientes, cambiar sus estados o prioridades en masa y ejecutar simulaciones para visualizar exactamente cómo esas aprobaciones impactarían las métricas de presupuesto 'Consumido' y 'Restante' antes de comprometer los fondos de manera oficial.</p>
+                    </details>
+                </div>
+             </div>
+        </section>
+
+        <!-- App 3: Attrition Insights -->
+        <section id="attrition" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Attrition Insights Logo.png" alt="Attrition Insights" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=AI'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Attrition Insights</h2>
+                        <p class="text-xl text-cyber">Retención Predictiva e IA Explicable</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core HCM</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    >1,000 empleados, 2+ años de datos históricos en Workday, altos costos de rotación.
+                                </li>
+                                <li class="pt-2">
+                                    <span class="inline-block px-2 py-1 bg-red-900/50 text-red-400 rounded text-xs mb-1 uppercase">Luz Roja (Anti-PCI)</span><br>
+                                    Menos de 2 años en Workday (sin suficientes datos de entrenamiento para ML).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-bullseye text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Gasto Dirigido</h4>
+                                <p class="text-xs text-gray-400">Identifica factores específicos de rotación (ej. desplazamientos vs. salario) para detener el desperdicio de presupuestos de retención.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-brain text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Preservación del Conocimiento</h4>
+                                <p class="text-xs text-gray-400">Cambia la estrategia de talento de entrevistas de salida reactivas a un pronóstico predictivo de 12 meses.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-user-shield text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">ML Transparente</h4>
+                                <p class="text-xs text-gray-400">Equipa a los líderes con narrativas traducidas por IA que explican el riesgo de fuga de un individuo de forma transparente.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB Attrition Insights</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Evaluación de Riesgos</td><td class="px-6 py-4">Descriptivo: Tasas de rotación pasadas.</td><td class="px-6 py-4">Predictivo: Machine Learning pronostica el riesgo futuro.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Informes Ejecutivos</td><td class="px-6 py-4">Gráficos y números sin formato.</td><td class="px-6 py-4">Narrativas de GenAI traducen los datos a lenguaje claro.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: Attrition Insights</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. Visión General del Riesgo</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Inicie la tarea 'Attrition Insights'. Filtre por Org. Supervisora (ej. Ventas, RRHH) y Ubicación (Londres).</p>
+                        <p class="text-sm text-gray-300 italic">"Los informes estándar te dicen quién se fue ayer. Attrition Insights te dice quién se irá mañana. Vea al instante que el 50% de los empleados de esta selección corren el riesgo de irse durante el próximo año, con una tendencia superior a nuestra línea base."</p>
+                    </div>
+
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">2. Los Diagnósticos (Importancia de Variables)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Haga clic en 'Diagnose'. Muestre el gráfico de barras horizontales que clasifica las 5 variables principales.</p>
+                        <p class="text-sm text-gray-300 italic">"No solo damos una puntuación de riesgo; te mostramos el *por qué*. Este gráfico clasifica visualmente las variables exactas que impulsan el riesgo para este grupo. Observe cómo la 'Org. Supervisora' y el 'Segmento de Rango Salarial Base' muestran un claro aumento de riesgo para los empleados en las bandas salariales más bajas."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">3. Insights de IA y Desglose Individual</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Haga clic en 'Get Insights with AI Assistance'. Profundice en la empleada individual Diane Warwick.</p>
+                        <p class="text-sm text-gray-300 italic">"Nuestro 'cerebro de explicación' de GenAI traduce datos complejos en narrativas claras. Al profundizar en Diane, vemos que su riesgo específico de fuga está impulsado por su rol en Ventas, parcialmente compensado por su ubicación. Esto permite a los mánagers intervenir con estrategias de retención precisas."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Con qué frecuencia se actualizan los datos de riesgo de rotación? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Los datos subyacentes de Workday y las predicciones de riesgo resultantes normalmente se actualizan mensualmente para garantizar que las previsiones sigan siendo relevantes respecto a la dinámica operativa actual.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Qué significan las categorías de riesgo "Alto", "Medio" y "Bajo"? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Estas categorías representan niveles de riesgo relativos basados en las predicciones del modelo. Un riesgo "Alto" indica que se predice que un empleado es significativamente más propenso a irse en comparación con el promedio. El objetivo principal es priorizar la atención y los recursos.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿El riesgo pronosticado es una garantía de que un empleado se irá? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Es un pronóstico probabilístico basado en patrones históricos. Identifica a los empleados con una mayor probabilidad de irse para guiar estrategias de retención dirigidas, no sirve como una garantía definitiva.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 4: Training Record Manager (Fundae) -->
+        <section id="fundae" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <div class="w-24 h-24 rounded-xl glow-border flex items-center justify-center bg-[#0A0A2E]">
+                        <i class="fas fa-file-signature text-5xl text-cyber"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Training Record Manager (Fundae)</h2>
+                        <p class="text-xl text-cyber">Gestión Nativa de Subvenciones y Cumplimiento Fundae</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core HCM, Learning</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Operaciones en España (Fundae) o Francia (OPCO) lidiando con XML manuales y silos de Iformalia.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                         <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-hand-holding-usd text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Subvenciones Maximizadas</h4>
+                                <p class="text-xs text-gray-400">Automatiza la matemática compleja de nóminas para el cumplimiento de la cofinanciación privada.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-clipboard-list text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Eliminación de Riesgos</h4>
+                                <p class="text-xs text-gray-400">Rastro de auditoría unificado de 4 años que asegura firmas biométricas eIDAS frente a multas del SEPE.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-database text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Cero Silos</h4>
+                                <p class="text-xs text-gray-400">Genera ficheros XML estrictos directamente desde WD, eliminando los retrasos de sincronización de terceros.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Enfoque Tradicional</th><th class="px-6 py-3 text-cyber">App Fundae de BNB</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Origen de Datos</td><td class="px-6 py-4">Silos Externos (Iformalia) con retrasos de sincronización.</td><td class="px-6 py-4">Única Fuente de Verdad dentro de Workday.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Envíos al Gobierno</td><td class="px-6 py-4">Creación manual de XML obsoletos.</td><td class="px-6 py-4">Generación automatizada de XML con 1 clic.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: Training Record Manager (Fundae)</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. Vinculación de Cursos y Creación de Grupos</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Muestre la vinculación entre un curso de Workday y una "Acción Formativa" de Fundae.</p>
+                        <p class="text-sm text-gray-300 italic">"Cuando crea una oferta en Workday, la aplicación genera automáticamente los estrictos campos regulatorios que requiere Fundae, manteniéndolo dentro de un único sistema de registro."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">2. Generación de XML y Firmas</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Muestre la generación del XML y el seguimiento de firmas.</p>
+                        <p class="text-sm text-gray-300 italic">"Ya no necesita silos de terceros. La app genera los estrictos ficheros XML de 'Inicio' y 'Finalización' directamente desde Workday, y asegura firmas biométricas compatibles con eIDAS."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Aún necesitamos usar una herramienta de terceros como Iformalia? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. La aplicación reemplaza los silos de datos externos generando los estrictos ficheros XML antiguos directamente desde los datos de Workday, eliminando los retrasos de sincronización manual.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Son legalmente válidas las firmas digitales? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Sí. La solución admite la integración con Firmas Electrónicas Avanzadas que cumplen con eIDAS, lo que garantiza una pista de auditoría de 4 años totalmente compatible para las inspecciones del SEPE.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 5: DayTrack for Projects -->
+        <section id="daytrack" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Day Track For ProjectsLogo.png" alt="DayTrack for Projects" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='Day Track For Projects Logo.png'; this.onerror=function(){this.src='https://via.placeholder.com/100x100.png?text=DT';};">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">DayTrack for Projects</h2>
+                        <p class="text-xl text-cyber">Alineando el Ingreso de Tiempo con las Operaciones Comerciales</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core HCM, Time Tracking, Projects</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Consultoras o agencias que pronostican, gestionan y facturan a los clientes en "Días" (no en horas).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-money-bill-wave text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Flujo de Caja Acelerado</h4>
+                                <p class="text-xs text-gray-400">Reduce errores de conversión manual, lo que lleva a facturas precisas y pagos más rápidos.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-tachometer-alt text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Entrada Sin Fricciones</h4>
+                                <p class="text-xs text-gray-400">Las etiquetas "Día Completo/Medio Día" reducen enormemente el esfuerzo manual en partes de horas.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-users text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Optimización de Recursos</h4>
+                                <p class="text-xs text-gray-400">Los mánagers ven el esfuerzo en días en tiempo real para ajustar las cargas de trabajo.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB DayTrack</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Ingreso de Tiempo</td><td class="px-6 py-4">Por hora/Basado en reloj.</td><td class="px-6 py-4">Registros usando "Unidades Diarias" alineadas a la facturación.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: DayTrack for Projects</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. El Registro del Empleado</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Muestre la interfaz optimizada de registro de tiempo (tarea 'Enter Worker Time by Days').</p>
+                        <p class="text-sm text-gray-300 italic">"En lugar de forzar conversiones manuales, los empleados registran directamente entradas diarias usando etiquetas como 'Día Completo' o 'Medio Día'."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">2. Autocompletado de Worktags y Vista del Mánager</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Demuestre la autocompletación. Cambie a la Vista de Mánager.</p>
+                        <p class="text-sm text-gray-300 italic">"La función 'Vortex' rellena automáticamente los Worktags de proyecto basados en valores predeterminados, eliminando errores en la entrada de datos."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Los usuarios todavía tienen que ingresar horas de inicio/fin o totales? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Los empleados pueden registrar el tiempo directamente usando unidades diarias (fracciones numéricas o etiquetas), alineándose con cómo el negocio factura a sus clientes.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 6: Intercompany Invoice Automation -->
+        <section id="intercompany" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+             <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Intercompany Invoice Automation Logo .png" alt="Intercompany Invoice Automation" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='Intercompany Invoice Automation Logo.png'; this.onerror=function(){this.src='https://via.placeholder.com/100x100.png?text=IC';};">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Intercompany Invoice Automation</h2>
+                        <p class="text-xl text-cyber">La Conversión Asignación-a-Factura en Un Solo Clic</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core Financials</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Operaciones en la UE con múltiples entidades (Francia/Alemania) con servicios compartidos y altas devoluciones de cargos entre empresas.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                         <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-lock text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Integridad del GL</h4>
+                                <p class="text-xs text-gray-400">La reversión automática garantizada de los diarios originales previene la doble contabilidad de ingresos.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-shipping-fast text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Cierre Acelerado</h4>
+                                <p class="text-xs text-gray-400">Reemplaza el reingreso manual de datos con un paso único de procesamiento por lotes.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-search-dollar text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Auditorías Simplificadas</h4>
+                                <p class="text-xs text-gray-400">Mantiene un vínculo ininterrumpido en el sistema entre la asignación y la factura formal de AR.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB Automatización</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Creación de Facturas</td><td class="px-6 py-4">Extracción manual y reingreso/EIB.</td><td class="px-6 py-4">Conversión "flip" instantánea de la asignación.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Proceso de Reversión</td><td class="px-6 py-4">Depende de la memoria humana (Alto Riesgo).</td><td class="px-6 py-4">Reversión automatizada y garantizada.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: Intercompany Invoice Automation</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. El Contexto (La Asignación)</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Muestre un Diario de Asignación estándar en Workday.</p>
+                        <p class="text-sm text-gray-300 italic">"Normalmente, los equipos de AR tienen que volver a teclear manualmente estos datos y revertir manualmente el diario de asignación para evitar la doble contabilización de ingresos."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">2. La Conversión "One-Click Flip"</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Abra el panel de Intercompany Invoice Automation. Seleccione las asignaciones pendientes. Haga clic en procesar.</p>
+                        <p class="text-sm text-gray-300 italic">"Nuestra aplicación convierte el diario de asignación de costos en una factura formal de AR y ejecuta simultáneamente la reversión del diario original."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Crea esta aplicación las asignaciones de costos iniciales? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Core Financials de Workday las crea; esta aplicación las convierte automáticamente en facturas de AR.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 7: VAT Accruals Automation -->
+        <section id="vat" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Vat Accruals Logo.png" alt="VAT Accruals Automation" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=VAT'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">VAT Accruals Automation</h2>
+                        <p class="text-xl text-cyber">Precisión Fiscal "Zero-Touch"</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core Financials, Procurement</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Alto volumen de POs en regiones de la UE/IVA con desfases temporales entre la recepción de bienes y la factura (GR y IR).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-tachometer-fast text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Cierre Rápido</h4>
+                                <p class="text-xs text-gray-400">Elimina los cálculos manuales en Excel y las contabilizaciones globales de fin de mes.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-balance-scale text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Cumplimiento Normativo</h4>
+                                <p class="text-xs text-gray-400">Garantiza automáticamente una lógica de IVA precisa y específica de cada país.</p>
+                            </div>
+                        </div>
+
+                         <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB Automatización</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Publicación de Diarios</td><td class="px-6 py-4">Intervención manual y hojas de cálculo.</td><td class="px-6 py-4">Gatillo automático ("Zero-Touch") en segundo plano.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: VAT Accruals Automation</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. La Acción Estándar</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Abra la tarea estándar de Workday 'Create Receipt Accrual'.</p>
+                        <p class="text-sm text-gray-300 italic">"Los equipos de finanzas ejecutan su proceso estándar de Receipt Accrual. Trabajando de forma transparente en segundo plano, nuestra app comprueba cada línea de la PO en busca de un código impositivo válido."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">2. La Pista de Auditoría</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Abra 'Find Journals' y filtre por el Origen de Diario 'VAT Accruals Automation'.</p>
+                        <p class="text-sm text-gray-300 italic">"Cada asiento generado está explícitamente vinculado a la línea de Orden de Compra original, asegurando una pista de auditoría perfecta."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Por qué no veo una tarea separada? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">La aplicación está completamente integrada en su flujo de trabajo existente. Se ejecuta automáticamente durante la tarea estándar 'Create Receipt Accrual' de Workday.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 8: Invoice Factoring Automation -->
+        <section id="factoring" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Invoice Factoring Automation Logo.png .png" alt="Invoice Factoring Automation" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='Invoice Factoring Automation Logo.png'; this.onerror=function(){this.src='https://via.placeholder.com/100x100.png?text=IF';};">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Invoice Factoring Automation</h2>
+                        <p class="text-xl text-cyber">Automatizando el Ciclo de Vida del Flujo de Caja</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core Financials (AR)</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Alto volumen de facturas de ventas vendidas a bancos; dependencia de hojas de cálculo.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                         <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-bolt text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Eficiencia</h4>
+                                <p class="text-xs text-gray-400">Flujo de trabajo orquestado que reduce la carga manual de AR.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Workday Estándar</th><th class="px-6 py-3 text-cyber">BNB Automatización</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Flujo de Trabajo</td><td class="px-6 py-4">Rastreo manual desconectado.</td><td class="px-6 py-4">Movimiento fluido desde la Factura hasta la Conciliación.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: Invoice Factoring Automation</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. Asignar la Factura</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Abra 'Invoice Factoring: Manage Invoices'. Filtre una factura de cliente no pagada y asígnela a un Factor.</p>
+                        <p class="text-sm text-gray-300 italic">"La app autocalcula los porcentajes de Comisión y Retención, creando un diario de reclasificación en segundo plano."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">2. Conciliación del Anticipo</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Cambie a 'Invoice Factoring: Manage Bank Statement Lines'. Haga clic en 'Match Lines to Invoices'.</p>
+                        <p class="text-sm text-gray-300 italic">"Nuestra aplicación encuentra automáticamente la línea bancaria no conciliada y la pre-empareja en base al código de addenda."</p>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">¿Maneja factoring Con Recurso y Sin Recurso? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Sí. La aplicación identifica el tipo de contrato y automatiza el tratamiento contable adecuado.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 9: PO Change Request -->
+        <section id="po-change" class="min-h-screen p-10 pb-20">
+             <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="PO Change Request Logo.png" alt="PO Change Request" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=PO'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">PO Change Request</h2>
+                        <p class="text-xl text-cyber">Autorizaciones de Compras Auditables</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-server text-cyber mr-2"></i> Criterio de Clasificación</h3>
+                            <ul class="text-sm text-gray-300 space-y-3">
+                                <li><strong class="text-white">SKUs Requeridos:</strong> Core Financials, Procurement</li>
+                                <li class="pt-3 border-t border-gray-700">
+                                    <span class="inline-block px-2 py-1 bg-green-900/50 text-green-400 rounded text-xs mb-1 uppercase">Luz Verde (Perfil Cliente Ideal)</span><br>
+                                    Organizaciones que dependen de PDFs y cadenas de correos para las aprobaciones de PO, lo que causa brechas de auditoría.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-ban text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Prevención de Sobrecostes</h4>
+                                <p class="text-xs text-gray-400">Autovalida los cambios solicitados contra los saldos restantes de la PO y contratos de proveedores.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Estándar vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Funcionalidad</th><th class="px-6 py-3">Enfoque Tradicional</th><th class="px-6 py-3 text-cyber">BNB Automatización</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Propuestas</td><td class="px-6 py-4">Formularios offline y cálculos manuales.</td><td class="px-6 py-4">UI nativa con cálculo automatizado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO PLAYBOOK -->
+                <div class="bg-cardbg border border-cyber/50 rounded-xl p-8 mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-play-circle text-cyber mr-3"></i>Guía de Demostración: PO Change Request</h3>
+                    
+                    <div class="demo-step">
+                        <h4 class="text-lg font-bold text-white">1. La Solicitud y Cálculos Automatizados</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Inicie sesión como Solicitante. Abra 'BNB - Manage PO Change Requests', seleccione una PO existente y modifique una línea.</p>
+                        <p class="text-sm text-gray-300 italic">"La app recalcula automáticamente el total de la PO frente al saldo restante del contrato ('Supplier Contract Remaining Balance')."</p>
+                    </div>
+
+                    <div class="demo-step border-transparent">
+                        <h4 class="text-lg font-bold text-white">2. La Ejecución</h4>
+                        <p class="text-sm text-gray-400 mb-2"><strong class="text-cyber">Acción:</strong> Cambie a la vista de Aprobador, revise el resumen y 'Apruebe'.</p>
+                        <p class="text-sm text-gray-300 italic">"El Comprador ahora usa este registro totalmente validado y auditable para ejecutar el cambio de forma segura en Workday."</p>
+                    </div>
+                </div>
+
+                 <!-- FAQs -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold text-white mb-4">Preguntas Frecuentes (FAQs)</h3>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                       <summary class="font-semibold text-sm text-white flex justify-between">¿Se ejecuta directamente la Orden de Cambio? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                       <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Se autoriza la solicitud. Luego, el equipo de compras ejecuta la orden de cambio real utilizando el registro verificado.</p>
+                    </details>
+               </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Simple active state toggler for sidebar navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        const mainContainer = document.getElementById('main-container');
+
+        mainContainer.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (mainContainer.scrollTop >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

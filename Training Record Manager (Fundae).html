@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNB Presentation: Training Record Manager (Fundae)</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; }
+        .glass-card { 
+            background: rgba(19, 19, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(74, 242, 200, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text { text-shadow: 0 0 12px rgba(74, 242, 200, 0.6); }
+        .glow-border { box-shadow: 0 0 20px rgba(74, 242, 200, 0.25); border: 1px solid #4AF2C8; }
+        
+        /* Snap scrolling for presentation feel */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .snap-slide {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #374151; transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #4AF2C8; transform: scale(1.3); box-shadow: 0 0 10px #4AF2C8; }
+    </style>
+</head>
+<body class="flex overflow-hidden antialiased">
+
+    <!-- Slide Navigation (Right Side Dots) -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#slide-1" class="nav-dot active" title="Introduction"></a>
+        <a href="#slide-2" class="nav-dot" title="The Challenge & Solution"></a>
+        <a href="#slide-3" class="nav-dot" title="Technical Architecture"></a>
+        <a href="#slide-4" class="nav-dot" title="ROI & Key Benefits"></a>
+        <a href="#slide-5" class="nav-dot" title="Demo Playbook"></a>
+        <a href="#slide-6" class="nav-dot" title="Frequently Asked Questions (FAQ's)"></a>
+    </nav>
+
+    <!-- Main Presentation Container -->
+    <main class="flex-1 snap-container scroll-smooth" id="presentation-container">
+        
+        <!-- Slide 1: Title & Hero -->
+        <section id="slide-1" class="snap-slide flex flex-col justify-center items-center p-10 relative">
+            <div class="absolute top-8 left-8">
+                <h1 class="text-xl font-bold text-white tracking-widest uppercase"><span class="text-cyber">Training Record Manager</span> (Fundae)</h1>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+                <div class="inline-block p-0 rounded-2xl glow-border bg-[#0A0A2E] overflow-hidden mb-6">
+                    <img src="Training Lifecycle Manager Logo.png" alt="Fundae App Logo" class="w-32 h-32 object-cover" onerror="this.src='https://via.placeholder.com/128x128.png?text=FUNDAE'">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">Training Record Manager <span class="text-cyber glow-text">(Fundae)</span></h1>
+                <p class="text-2xl text-gray-300 font-light max-w-2xl mx-auto">Centralize, simplify, and automate subsidized training compliance directly within Workday.</p>
+                
+                <div class="flex justify-center gap-6 mt-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i data-lucide="check-circle" class="text-cyber w-5 h-5"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Built on Workday</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i data-lucide="file-code-2" class="text-cyber w-5 h-5"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Auto XML Generation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#slide-2" class="text-gray-500 hover:text-cyber transition-colors">
+                    <i data-lucide="chevron-down" class="w-8 h-8"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Value Proposition (Matrix) -->
+        <section id="slide-2" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">The Value Proposition</h2>
+                    <h3 class="text-4xl font-bold text-white">Why Training Record Manager (Fundae)?</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">In Spain, companies have the right to subsidize their employee training costs via "Fundae". However, the administrative burden of calculating co-financing, tracking attendance, and manually uploading data to the government portal often costs more time than the subsidy is worth.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- The Pain -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-red-500/50">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i data-lucide="x-circle" class="text-red-400 w-6 h-6 mr-3"></i> The "Status Quo" Pain</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i data-lucide="copy" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Double Data Entry</strong>
+                                    HR teams track courses in Workday Learning, but must manually re-type all participant data, schedules, and costs into the disconnected government Fundae portal.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i data-lucide="calculator" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Complex Co-Financing Math</strong>
+                                    Manually calculating direct costs, indirect costs, and the mandatory "Private Co-financing" percentages in Excel leads to errors and lost subsidy credits.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- The Pivot -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-cyber glow-border bg-cardbg/90">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i data-lucide="sparkles" class="text-cyber w-6 h-6 mr-3"></i> The BNB Reality</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i data-lucide="database" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Single Source of Truth</strong>
+                                    Re-uses existing Workday worker and course data. Manage your entire "Plan de Formación", "Acciones", and "Grupos" natively inside Workday.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i data-lucide="file-code-2" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Automated XML Generation</strong>
+                                    With one click, the app validates your data and generates the exact regulatory XML files required by the Fundae portal for immediate, error-free upload.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Architecture & ICP -->
+        <section id="slide-3" class="snap-slide flex flex-col justify-center p-10">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Qualification & Scope</h2>
+                    <h3 class="text-4xl font-bold text-white">Technical Architecture</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ICP -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="w-12 h-12 bg-cardbg rounded-full flex items-center justify-center mb-4 border border-cyber/30">
+                            <i data-lucide="target" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Ideal Customer Profile</h4>
+                        <p class="text-sm text-gray-400 mb-4">Any company operating in Spain (or with a large Spanish workforce) that utilizes Workday Learning and wants to reclaim their legal corporate training subsidies without hiring dedicated administrative staff.</p>
+                        <div class="bg-green-900/20 border border-green-500/30 p-3 rounded-lg">
+                            <p class="text-xs text-green-400 font-semibold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-4 h-4"></i> REQUIRED SKUs</p>
+                            <p class="text-sm text-white mt-1">Core HCM, Workday Learning</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Breakdown -->
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border-l-4 border-l-cyber bg-gradient-to-r from-cardbg to-navy">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-navy rounded-xl glow-border flex items-center justify-center">
+                                <i data-lucide="settings" class="text-cyber w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-white">Under the Hood</h4>
+                                <p class="text-sm text-cyber">How the MVP bridges Workday and the Spanish Government.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="building-2" class="text-gray-500 w-4 h-4"></i> Master Configuration</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Stores critical corporate master data not natively held in Workday (e.g., specific CIFs, Average Headcount for Fundae, and Annual Training Credit limits).</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="users-2" class="text-gray-500 w-4 h-4"></i> Entity Hierarchy Mapping</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Organizes training by mapping standard Workday Courses to "Acciones Formativas" and specific instances to "Grupos Formativos" as required by Spanish law.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="coins" class="text-gray-500 w-4 h-4"></i> Cost Allocation Engine</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">A dedicated engine allows admins to input Direct Costs (trainers, materials), Indirect Costs (electricity, admin), and automatically calculates Organization Costs (employee salary during training hours).</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="file-json-2" class="text-gray-500 w-4 h-4"></i> Regulatory XML Generation</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">The climax of the app: converting all the native Workday data and cost calculations into the highly specific XML format required for mass-upload to the government portal.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: ROI & Key Benefits -->
+        <section id="slide-4" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Business Impact</h2>
+                    <h3 class="text-4xl font-bold text-white">Return on Investment</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Many companies abandon their Fundae credits because the administrative cost outweighs the financial return. This app flips that equation.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="wallet" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Reclaim Subsidies</h4>
+                        <p class="text-sm text-gray-400">Maximize the recovery of your annual training credit (Crédito Anual de Formación) by making it effortless to report every eligible training hour.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="clock" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Save Admin Hours</h4>
+                        <p class="text-sm text-gray-400">Eliminates the need to manually re-type attendee names, IDs, and course schedules into the clunky government web portal.</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="shield-alert" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Zero Audit Risk</h4>
+                        <p class="text-sm text-gray-400">Maintains perfect traceability. If the government audits a subsidy claim, the exact attendance records and cost breakdowns live permanently inside Workday.</p>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="calculator" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Automated Co-Financing</h4>
+                        <p class="text-sm text-gray-400">Automatically calculates the mandatory "Cofinanciación Privada" based on company size, preventing regulatory rejections.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 glass-card p-8 rounded-2xl flex items-center justify-between bg-gradient-to-r from-cardbg to-navy">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">The Strategic Value</h4>
+                        <p class="text-sm text-gray-300 max-w-4xl">By automating the tedious compliance layer, Learning and HR teams in Spain can stop acting as data-entry clerks for the government and return to focusing on strategic employee development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Demo Playbook (VISUAL LAYOUT) -->
+        <section id="slide-5" class="snap-slide flex flex-col justify-center p-10 overflow-y-auto">
+            <div class="max-w-7xl mx-auto w-full py-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Execution Guide</h2>
+                        <h3 class="text-4xl font-bold text-white">Consultant Demo Playbook</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-5 py-3 bg-cardbg rounded-xl border border-gray-700 text-sm font-bold text-gray-300 shadow-lg">
+                            <i data-lucide="timer" class="text-cyber w-5 h-5 inline mr-2 align-middle"></i> 15 min demo - 15 min Q&A
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-20">
+                    
+                    <!-- Step 1: Master Configuration -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cyber text-navy font-bold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(74,242,200,0.5)]">1</div>
+                                <h4 class="font-bold text-white text-2xl">Master Configuration</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Open the Fundae Admin Dashboard. Show the configuration of 'Razón Social', 'CIF', and 'Crédito Anual'.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"The first step is establishing the baseline. We enter the company's official Spanish tax ID (CIF) and the total training credit allotted by the government for the year. This acts as the financial ceiling for all our tracking."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <!-- INSERT SCREENSHOT 1 HERE -->
+                                <img src="fundae-demo-1.jpg" alt="Fundae Configuration UI" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Insert+Config+Screenshot';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Show the audience how the app stores highly localized Spanish compliance data that doesn't normally have a home in global Workday configurations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Managing Costs & Groups -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <!-- INSERT SCREENSHOT 2 HERE -->
+                                <img src="fundae-demo-2.jpg" alt="Cost Allocation Engine" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Insert+Cost+Allocation+Screenshot';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Highlight the specific fields for 'Costes Directos', 'Costes Indirectos', and 'Costes de Organización'. This is the exact math the government requires to approve a subsidy.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">2</div>
+                                <h4 class="font-bold text-white text-2xl">Cost Allocation & Groups</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Navigate to a specific 'Grupo Formativo'. Show the cost allocation tab and participant list.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"When a training session finishes, the admin inputs the costs. Because the app sits inside Workday, it already knows exactly who attended and what their salaries are. It uses this to automatically calculate the complex 'Co-financing' percentages required by Spanish law."</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: XML File Generation -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">3</div>
+                                <h4 class="font-bold text-white text-2xl">XML File Generation</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Click the action to 'Generate Regulatory File'. Show the resulting XML file ready for download.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"This is the ultimate payoff. Instead of spending hours re-typing hundreds of names into the government's sluggish portal, the admin clicks one button. The app compiles all courses, attendees, and costs into the exact XML format Fundae requires. You just download it here, and upload it there. Done."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <!-- INSERT SCREENSHOT 3 HERE -->
+                                <img src="fundae-demo-3.jpg" alt="XML Generation Success" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Insert+XML+Generation+Screenshot';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Show the successful generation message and the downloadable file. Emphasize that the app validates the data *before* generating the XML, ensuring it won't be rejected by the portal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: FAQs -->
+        <section id="slide-6" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="mb-12 text-center">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Defend The Pitch</h2>
+                    <h3 class="text-4xl font-bold text-white uppercase tracking-tight">Frequently Asked Questions (FAQ's)</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Does this application connect via API directly to the Fundae portal?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                No. The Spanish government's Fundae portal operates primarily on XML file uploads rather than a modern, open API. The app generates perfectly formatted, pre-validated XML files that the user simply downloads from Workday and uploads to the Fundae site.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            How does it handle Digital Signatures for attendance?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                In the MVP phase, the app provides a mechanism to manually upload attendance evidence (like scanned signature sheets). Future phases or custom integrations can connect to third-party digital signature providers if the client desires a fully paperless attendance flow.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Does this replace Workday Learning?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Not at all. It acts as an extension to Workday Learning. You still create your courses, enrollments, and track completions in Workday Learning. The Fundae app simply pulls that data, applies the specific Spanish regulatory logic and cost modeling to it, and generates the compliance files.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Who is the primary user of this app?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                The primary persona is the Training Administrator (Administrador de Formación). They are responsible for the configuration, planning, cost input, and generation of the regulatory files. Employees and Instructors may interact with it minimally for attendance purposes depending on the setup.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Ensure DOM is fully loaded and safely check if lucide exists
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                console.error('Lucide library failed to load. Check your network or script tag.');
+            }
+        });
+
+        // Intersection Observer to highlight the active dot in the side navigation
+        const dots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('.snap-slide');
+        const mainContainer = document.getElementById('presentation-container');
+
+        const observerOptions = {
+            root: mainContainer,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNB Native Extensions for Workday</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(19, 19, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(74, 242, 200, 0.2); }
+        .glow-text { text-shadow: 0 0 10px rgba(74, 242, 200, 0.5); }
+        .glow-border { box-shadow: 0 0 15px rgba(74, 242, 200, 0.2); border: 1px solid #4AF2C8; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        .nav-link.active { background-color: rgba(74, 242, 200, 0.1); border-left: 4px solid #4AF2C8; color: #4AF2C8; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-72 bg-darknavy border-r border-gray-800 flex flex-col h-full z-10 flex-shrink-0">
+        <div class="p-6 border-b border-gray-800 flex flex-col items-start gap-4">
+            <img src="BNB Logo.png" alt="BNB Logo" class="h-10 object-contain" onerror="this.src='BNB LOGO BLUE.png'; this.onerror=function(){this.style.display='none';}">
+            <div>
+                <h1 class="text-2xl font-bold text-white leading-tight"><span class="text-cyber uppercase">BNB</span> App Portfolio</h1>
+                <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Innovation Hub</p>
+            </div>
+        </div>
+        <div class="overflow-y-auto flex-grow p-4 space-y-2">
+            <a href="#intro" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition active"><i class="fas fa-home w-5 text-cyber"></i> Welcome to BNB</a>
+            
+            <p class="text-xs font-semibold text-gray-500 uppercase mt-6 mb-2 px-4">The HR Intelligence Suite</p>
+            <a href="#goal-assistant" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-bullseye w-5 text-cyber"></i> Goal Assistant</a>
+            <a href="#tlm" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-graduation-cap w-5 text-cyber"></i> Training Lifecycle Manager</a>
+            <a href="#attrition" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-chart-pie w-5 text-cyber"></i> Attrition Insights</a>
+            <a href="#fundae" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-file-signature w-5 text-cyber"></i> Training Record Manager (Fundae)</a>
+            
+            <p class="text-xs font-semibold text-gray-500 uppercase mt-6 mb-2 px-4">The PSA Suite</p>
+            <a href="#daytrack" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-calendar-day w-5 text-cyber"></i> DayTrack for Projects</a>
+
+            <p class="text-xs font-semibold text-gray-500 uppercase mt-6 mb-2 px-4">The Financial Suite</p>
+            <a href="#intercompany" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-exchange-alt w-5 text-cyber"></i> Intercompany Invoice Automation</a>
+            <a href="#vat" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-plus-square w-5 text-cyber"></i> VAT Accruals Automation</a>
+            <a href="#factoring" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-sync-alt w-5 text-cyber"></i> Invoice Factoring Automation</a>
+            <a href="#po-change" class="nav-link block px-4 py-3 rounded-lg text-sm text-gray-300 hover:bg-gray-800 transition"><i class="fas fa-file-invoice-dollar w-5 text-cyber"></i> PO Change Request</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto bg-navy scroll-smooth relative" id="main-container">
+        
+        <!-- Introduction Section -->
+        <section id="intro" class="min-h-screen p-10 pb-20 border-b border-gray-800 flex flex-col justify-center relative bg-gradient-to-br from-navy to-[#0a0a1f]">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="flex flex-col items-center text-center mb-16">
+                    <div class="flex items-center justify-center gap-10 mb-10 bg-cardbg px-10 py-6 rounded-2xl glow-border shadow-2xl">
+                        <img src="BNB Logo.png" alt="BNB Logo" class="h-16 object-contain" onerror="this.src='BNB LOGO BLUE.png'; this.onerror=function(){this.src='https://via.placeholder.com/150x50/06061D/4AF2C8?text=BNB';};">
+                        <div class="h-16 w-px bg-gray-700"></div>
+                        <img src="WorkdayLogo.png" alt="Workday Logo" class="h-16 object-contain rounded-xl" onerror="this.src='BOW App.jpg'; this.onerror=function(){this.src='https://via.placeholder.com/150x50/06061D/4AF2C8?text=Workday';};">
+                    </div>
+                    <h2 class="text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+                        Think Human, <span class="text-cyber glow-text">Work Digital</span>
+                    </h2>
+                    <div class="text-lg text-gray-300 font-light max-w-4xl mx-auto leading-relaxed space-y-6">
+                        <p>
+                            Unlocking true enterprise value through intelligent automation. We identify the "messy middle" of corporate processes—where manual spreadsheets and disconnected external systems thrive—and replace them with secure, automated workflows natively inside Workday.
+                        </p>
+                        
+                        <div class="bg-cardbg/50 p-6 rounded-xl border border-gray-800 text-left shadow-inner">
+                            <ul class="space-y-4 text-base text-gray-300">
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-lightbulb text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Deep Platform Expertise:</strong> We leverage our deep insights into your business needs to close critical functionality gaps within the Workday ecosystem.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-brain text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Pioneering Machine Learning:</strong> Since 2019, we've been aggressively investing in ML, enhancing Workday solutions with transparent, AI-driven insights.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-handshake text-cyber mt-1 text-lg w-6 text-center"></i> 
+                                    <span><strong>Built on Workday:</strong> As official partners, our native apps seamlessly integrate with your platform, meaning zero integration risk and inherited enterprise security.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-2xl text-center border-t-4 border-t-cyber">
+                        <i class="fas fa-shield-alt text-4xl text-cyber mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Native Security</h3>
+                        <p class="text-sm text-gray-400">Data never leaves your Workday firewall. Complete peace of mind.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center border-t-4 border-t-cyber">
+                        <i class="fas fa-bolt text-4xl text-cyber mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Rapid Deployment</h3>
+                        <p class="text-sm text-gray-400">Implementation in days, not months, driving immediate ROI.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center border-t-4 border-t-cyber">
+                        <i class="fas fa-cubes text-4xl text-cyber mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">9 Native Apps</h3>
+                        <p class="text-sm text-gray-400">Officially certified on the Workday Marketplace.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 1: Goal Assistant -->
+        <section id="goal-assistant" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Goal Assistant Logo.png" alt="Goal Assistant" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=GA'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Goal Assistant</h2>
+                        <p class="text-xl text-cyber">AI-Powered Alignment & Refinement</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <!-- Left Col -->
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">Managers and employees spend countless hours struggling with "writer's block" during performance reviews. Without a systematic check, goals are often vague, misaligned with corporate strategy, and difficult to measure—leading to performance disputes at year-end.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Security</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>BYOK Model:</strong> We leverage your existing enterprise AI contract (Azure, OpenAI, Gemini) to ensure data stays within your boundaries.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Data Minimization:</strong> The app strips PII automatically. It sends only the goal text, Job Profile, and management level.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Center/Right Col -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-clock text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Time Saved</h4>
+                                <p class="text-xs text-gray-400">Automates tedious drafting, freeing managers to actually coach their teams.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-chess-knight text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Strategic Alignment</h4>
+                                <p class="text-xs text-gray-400">Forces individual goals to tie directly to top-level company objectives.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-tasks text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Multi-Goal Workspace</h4>
+                                <p class="text-xs text-gray-400">Users load and edit multiple goals in a single, unified transaction.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB Goal Assistant</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Creation</td><td class="px-6 py-4">Manual Entry from scratch.</td><td class="px-6 py-4">GenAI engine drafts SMART/OKR goals from prompts.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Quality Control</td><td class="px-6 py-4">None; goals submitted as-is.</td><td class="px-6 py-4">Real-time Quality Scoring & refinement suggestions.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Manager Efficiency</td><td class="px-6 py-4">One-by-one individual approvals.</td><td class="px-6 py-4">Bulk management to review and mass-update team goals.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Is employee personal data shared with the AI models? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. The app follows a strict data minimization policy. No PII is sent. It only sends the specific goal text, Job Profile, and Management Level so the AI can tailor complexity and tone.</p>
+                    </details>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Does the manager have final approval over goals created with AI? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. The app utilizes a standard Workday approval event. Managers must manually review, edit, and ultimately approve or deny any AI-generated goals before they become official.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Can we customize the criteria the AI uses to evaluate goals? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. Administrators can toggle between standard frameworks (e.g., S.M.A.R.T. or OKR) and define custom framework instructions to guide the AI's methodology.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 2: Training Lifecycle Manager -->
+        <section id="tlm" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+             <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Training Lifecycle Manager Logo.png" alt="Training Lifecycle Manager" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=TLM'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Training Lifecycle Manager</h2>
+                        <p class="text-xl text-cyber">Bridging the Gap Between Learning & Finance</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">While Workday Learning handles course execution brilliantly, the planning phase is often a mess. Learning teams rely on spreadsheets and emails to capture out-of-catalog requests, estimate costs, and try to arbitrate approvals against strict fiscal budgets.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Architecture</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Centralized Data:</strong> Connects directly to Core HCM and Workday Learning.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Secure Workflows:</strong> Respects your existing supervisory hierarchies and business process security rules.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-wallet text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Absolute Control</h4>
+                                <p class="text-xs text-gray-400">Prevents overspending by showing engaged/blocked funds before commitment.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-file-excel text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Kill Spreadsheets</h4>
+                                <p class="text-xs text-gray-400">Automates cost calculations for specific 'out-of-catalog' ad hoc requests.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-clipboard-check text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Audit Ready</h4>
+                                <p class="text-xs text-gray-400">Centralized lifecycle creates perfect traceability for regional regulations.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB TLM</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Budget Visibility</td><td class="px-6 py-4">Tracks completion, not financial consumption.</td><td class="px-6 py-4">Real-time Waterfall Dashboard (Consumed/Blocked).</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Decision Making</td><td class="px-6 py-4">Linear, basic hierarchy approval.</td><td class="px-6 py-4">Arbitration Hub for "What-If" budget simulations.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Does the app handle both in-catalog and out-of-catalog requests? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. Employees can request standard courses from the catalog, or check the 'Out of Catalog' box to manually capture estimated costs, provider details, and preferred currencies for ad hoc needs.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">How does the Arbitration Hub simulate budget impacts? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Admins can select multiple pending requests, change their statuses or priorities in bulk, and run simulations to visualize exactly how those mass approvals would impact the 'Consumed' and 'Remaining' budget metrics before actually committing the funds.</p>
+                    </details>
+                </div>
+             </div>
+        </section>
+
+        <!-- App 3: Attrition Insights -->
+        <section id="attrition" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Attrition Insights Logo.png" alt="Attrition Insights" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=AI'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Attrition Insights</h2>
+                        <p class="text-xl text-cyber">Predictive Retention & Explainable AI</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">Standard HR reporting is reactive—it tells you who left yesterday. To protect top talent, organizations need to know who is likely to leave tomorrow and exactly *why*. Without this, retention budgets are wasted on blanket initiatives rather than targeted interventions.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Secure Analytics</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Strict Permissions:</strong> Adheres perfectly to your Workday security domains.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Transparent ML:</strong> Uses "Glass-Box" machine learning so you always understand the data behind the prediction.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-bullseye text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Targeted Spend</h4>
+                                <p class="text-xs text-gray-400">Pinpoints specific turnover drivers (e.g., commute vs. pay) to stop wasted retention budgets.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-brain text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Preserve Knowledge</h4>
+                                <p class="text-xs text-gray-400">Shifts talent strategy from reactive exit-interviews to a predictive 12-month forecast.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-user-shield text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Explainable AI</h4>
+                                <p class="text-xs text-gray-400">Equips leaders with AI-translated narratives explaining an individual's flight risk transparently.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB Attrition Insights</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Risk Assessment</td><td class="px-6 py-4">Descriptive: Past turnover rates.</td><td class="px-6 py-4">Predictive: ML forecasts future flight risk.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Executive Reporting</td><td class="px-6 py-4">Raw charts and numbers.</td><td class="px-6 py-4">GenAI Narratives translate data to English.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">How often is the attrition risk data updated? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">The underlying Workday data and the resulting risk predictions are typically updated on a monthly basis to ensure forecasts remain relevant to current operational dynamics.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">What do the "High", "Medium", and "Low" risk categories mean? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">These categories represent relative risk levels based on the model's predictions. "High" risk indicates an employee is predicted to be significantly more likely to leave compared to the average. The primary purpose is to prioritize attention and resources.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Is the predicted risk a guarantee that an employee will leave? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. It is a probabilistic forecast based on historical patterns. It identifies employees with a higher probability of leaving to guide targeted retention strategies, not serve as a definitive guarantee.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 4: Training Record Manager (Fundae) -->
+        <section id="fundae" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <div class="w-24 h-24 rounded-xl glow-border flex items-center justify-center bg-[#0A0A2E]">
+                        <i class="fas fa-file-signature text-5xl text-cyber"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Training Record Manager (Fundae)</h2>
+                        <p class="text-xl text-cyber">Native Fundae Subsidy & Compliance Management</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">Organizations operating in Spain have the right to subsidize training via "Fundae". However, the administrative burden of calculating co-financing, tracking attendance, and manually uploading data to the government portal often costs more time than the subsidy is worth.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Compliance</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Single Source of Truth:</strong> Reuses existing Workday worker data, eliminating dual entry.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Secure Traceability:</strong> Retains a 4-year audit trail for SEPE inspections inside Workday.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                         <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-hand-holding-usd text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Maximized Subsidies</h4>
+                                <p class="text-xs text-gray-400">Automates complex payroll math for private co-financing compliance.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-clipboard-list text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Eliminate Risk</h4>
+                                <p class="text-xs text-gray-400">Unified audit trail securing eIDAS biometric signatures against SEPE fines.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-database text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Zero Silos</h4>
+                                <p class="text-xs text-gray-400">Generates strict XML files directly from WD, killing third-party sync delays.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Traditional Approach vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Traditional Approach</th><th class="px-6 py-3 text-cyber">BNB Fundae App</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Data Sourcing</td><td class="px-6 py-4">External Silos (Iformalia) w/ sync delays.</td><td class="px-6 py-4">Single Source of Truth inside Workday.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Govt. Submissions</td><td class="px-6 py-4">Manual legacy XML creation.</td><td class="px-6 py-4">Automated 1-click XML generation.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Do we still need to use a third-party tool like Iformalia? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. The app replaces external data silos by generating the strict legacy XML files directly from Workday data, eliminating manual sync delays.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Are the digital signatures legally valid? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. The solution supports integration with eIDAS-compliant Advanced Electronic Signatures, ensuring a fully compliant 4-year audit trail for SEPE inspections.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 5: DayTrack for Projects -->
+        <section id="daytrack" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Day Track For ProjectsLogo.png" alt="DayTrack for Projects" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='Day Track For Projects Logo.png'; this.onerror=function(){this.src='https://via.placeholder.com/100x100.png?text=DT';};">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">DayTrack for Projects</h2>
+                        <p class="text-xl text-cyber">Aligning Time Entry with Business Operations</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">Standard Workday Time Tracking is inherently hourly. But consulting businesses and agencies forecast, manage, and bill their clients in <strong>Days</strong>. Forcing consultants to manually translate their days into hours causes friction, resentment, and costly billing errors.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Architecture</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Zero Integration Risk:</strong> Eliminates the need to buy and integrate expensive, third-party PSA tools.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Inherited Security:</strong> Perfectly inherits your existing supervisory organizations and project security rules.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-money-bill-wave text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Accelerated Cash Flow</h4>
+                                <p class="text-xs text-gray-400">Reduces manual conversion errors, leading to accurate invoices and faster payment.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-tachometer-alt text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Frictionless Entry</h4>
+                                <p class="text-xs text-gray-400">"Full Day/Half Day" tags slash manual timesheet effort and boost compliance.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-users text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Optimized Resourcing</h4>
+                                <p class="text-xs text-gray-400">Managers see day-based effort in real-time to adjust workloads proactively.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB DayTrack</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Time Entry</td><td class="px-6 py-4">Hourly/Clock-based constraints.</td><td class="px-6 py-4">Log using "Day Units" directly aligned to billing.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Data Entry</td><td class="px-6 py-4">Manual selection of tags.</td><td class="px-6 py-4">"Vortex" auto-populates default project Worktags.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Do users still have to enter start/end times or total hours? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Employees can log time directly using daily units (numeric fractions or tags), aligning with how the business bills its clients.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Can managers view and edit daily project effort for their team? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. The app provides tailored tasks that empower managers to securely view, enter, or override daily time entries on behalf of their direct reports.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 6: Intercompany Invoice Automation -->
+        <section id="intercompany" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+             <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Intercompany Invoice Automation Logo .png" alt="Intercompany Invoice Automation" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='Intercompany Invoice Automation Logo.png'; this.onerror=function(){this.src='https://via.placeholder.com/100x100.png?text=IC';};">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Intercompany Invoice Automation</h2>
+                        <p class="text-xl text-cyber">The One-Click Allocation-to-Invoice Flip</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">In standard Workday, generating cost allocations across entities is easy. But converting those allocations into actual "Intercompany Invoices" is a disjointed process that relies heavily on manual data extraction, external spreadsheet formatting, and complex EIB uploads—causing massive month-end delays.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Architecture</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Direct Data Harvesting:</strong> Pulls directly from posted GL allocations, ensuring amounts tie out perfectly.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Native Approvals:</strong> Invoices automatically drop into your existing Business Process approval workflows.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                         <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-lock text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">GL Integrity</h4>
+                                <p class="text-xs text-gray-400">Guaranteed automatic reversal of original journals prevents double-counting revenue.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-shipping-fast text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Accelerated Close</h4>
+                                <p class="text-xs text-gray-400">Replaces manual re-keying with a single batch-action step.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-search-dollar text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Simplified Audits</h4>
+                                <p class="text-xs text-gray-400">Maintains an unbroken system link between the allocation and the formal AR invoice.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB Automation</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Invoice Creation</td><td class="px-6 py-4">Manual extraction & re-keying/EIB.</td><td class="px-6 py-4">Instant 1-click "flip" from allocation.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Reversal Process</td><td class="px-6 py-4">Human memory reliant (High Risk).</td><td class="px-6 py-4">Automated and guaranteed reversal.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Does this app create the initial cost allocations? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Workday Core Financials creates them; this app converts them into AR invoices automatically.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Does it handle multi-currency translation? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. The app is fully capable of handling multi-entity and multi-currency scenarios, ensuring translation is maintained correctly.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 7: VAT Accruals Automation -->
+        <section id="vat" class="min-h-screen p-10 pb-20 border-b border-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Vat Accruals Logo.png" alt="VAT Accruals Automation" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=VAT'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">VAT Accruals Automation</h2>
+                        <p class="text-xl text-cyber">Zero-Touch Tax Precision</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">Workday's standard receipt accrual process leaves a critical gap in regions requiring tax accruals for uninvoiced receipts. Finance teams are forced to download reports, calculate VAT manually in Excel for thousands of GRNI lines, and post untraceable lump-sum journals.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Architecture</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Invisible Integration:</strong> Adds a native Orchestration step directly into the standard Receipt Accrual Event.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Zero Change Management:</strong> Users do not have to learn a new UI; the app simply runs in the background.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-tachometer-fast text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Fast Close</h4>
+                                <p class="text-xs text-gray-400">Eliminates manual Excel math and lump-sum month-end postings.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-balance-scale text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Compliance</h4>
+                                <p class="text-xs text-gray-400">Ensures accurate, country-specific VAT logic automatically.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-search text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Perfect Audit Trail</h4>
+                                <p class="text-xs text-gray-400">Every automated VAT journal line explicitly references the original PO and Receipt.</p>
+                            </div>
+                        </div>
+
+                         <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB Automation</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Journaling</td><td class="px-6 py-4">Manual intervention & spreadsheet math.</td><td class="px-6 py-4">Zero-touch background trigger.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Reversals</td><td class="px-6 py-4">Prone to double-counting errors.</td><td class="px-6 py-4">Mirrored reversals safeguard GL integrity.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Why don’t I see a separate "VAT Automation" task? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">The app is fully integrated into your existing workflow. It runs automatically during the standard Workday 'Create Receipt Accrual' task, preventing user friction.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">What if a PO line doesn't have a tax code? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">The application evaluates each line individually. Only lines with valid tax codes will generate a VAT accrual entry. Lines without a tax code are safely bypassed.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 8: Invoice Factoring Automation -->
+        <section id="factoring" class="min-h-screen p-10 pb-20 border-b border-gray-800 bg-opacity-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="Invoice Factoring Automation Logo.png .png" alt="Invoice Factoring Automation" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='Invoice Factoring Automation Logo.png'; this.onerror=function(){this.src='https://via.placeholder.com/100x100.png?text=IF';};">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">Invoice Factoring Automation</h2>
+                        <p class="text-xl text-cyber">Automating the Cash-Flow Lifecycle</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">Selling invoices to a third-party factor accelerates cash flow, but managing the accounting for advances, commissions, retentions, and defaults is a highly fragmented manual nightmare in standard ERPs, severing the audit trail linking the cash back to the original invoice.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Architecture</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Custom Object Overlays:</strong> Updates a Custom Object directly at the Customer Invoice level securely.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Automated Tasks:</strong> Triggers Customer Payments & Ad Hoc Bank Transactions in the background.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                         <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-bolt text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Efficiency</h4>
+                                <p class="text-xs text-gray-400">Orchestrated workflow radically reduces manual AR workload.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-calculator text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Automated Math</h4>
+                                <p class="text-xs text-gray-400">Auto-calculates commissions/retentions based on the selected Factor.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-file-invoice text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">System Journals</h4>
+                                <p class="text-xs text-gray-400">Generates complex Closing Journals automatically (Recourse/Non-Recourse).</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Standard Workday</th><th class="px-6 py-3 text-cyber">BNB Automation</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Workflow</td><td class="px-6 py-4">Disconnected manual tracking.</td><td class="px-6 py-4">Fluid motion from Invoice to Reconciliation.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="mt-8">
+                     <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                     <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Does it handle Recourse and Non-Recourse? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. The app identifies the contract type and automates the appropriate accounting treatment (e.g. creating Ad Hoc Payments back to the factor vs simply writing off the retention).</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                        <summary class="font-semibold text-sm text-white flex justify-between">Are commission and retention rates hardcoded? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                        <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. Administrators manage "Factor" profiles. When an invoice is assigned to a specific Factor, the app auto-calculates fees based on that configuration, but allows for manual overrides.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App 9: PO Change Request -->
+        <section id="po-change" class="min-h-screen p-10 pb-20">
+             <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-6 mb-10">
+                    <img src="PO Change Request Logo.png" alt="PO Change Request" class="w-24 h-24 object-cover rounded-xl glow-border bg-[#0A0A2E]" onerror="this.src='https://via.placeholder.com/100x100.png?text=PO'">
+                    <div>
+                        <h2 class="text-4xl font-bold text-white mb-2">PO Change Request</h2>
+                        <p class="text-xl text-cyber">Auditable Procurement Authorizations</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-700 pb-2 mb-4"><i class="fas fa-exclamation-triangle text-cyber mr-2"></i> The Challenge</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed">The process for initiating a PO change often relies on shadow email chains, offline PDF forms, and manual calculations. This creates disconnected, hard-to-audit authorization trails outside of the ERP and risks contract overruns.</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 border-l-4 border-cyber">
+                            <h3 class="text-lg font-semibold text-white mb-3"><i class="fas fa-shield-alt text-cyber mr-2"></i> Native Architecture</h3>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Live Integration:</strong> Queries live PO data to support additions, modifications, and cancellations.</li>
+                                <li><i class="fas fa-check text-cyber mr-2"></i> <strong>Inherited Policies:</strong> Respects existing Workday security domains so users only request changes to POs they are authorized to view.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-ban text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Prevent Overruns</h4>
+                                <p class="text-xs text-gray-400">Auto-validates requested changes against remaining PO and supplier contract balances.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-check-square text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Auditability</h4>
+                                <p class="text-xs text-gray-400">Replaces shadow email chains with a permanent, time-stamped system of record.</p>
+                            </div>
+                            <div class="bg-cardbg rounded-xl p-5 border border-gray-800">
+                                <i class="fas fa-split-square-horizontal text-cyber text-2xl mb-3"></i>
+                                <h4 class="font-bold text-white mb-1">Segregation of Duties</h4>
+                                <p class="text-xs text-gray-400">Separates the authorization workflow from the final execution of the change order.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-xl overflow-hidden">
+                            <div class="bg-gray-800/50 p-4 border-b border-gray-700"><h3 class="text-lg font-semibold text-white">Workday Standard vs. BNB</h3></div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-400 uppercase bg-cardbg border-b border-gray-700">
+                                    <tr><th class="px-6 py-3">Feature</th><th class="px-6 py-3">Traditional Approach</th><th class="px-6 py-3 text-cyber">BNB Automation</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800 text-gray-300">
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Proposals</td><td class="px-6 py-4">Offline forms and manual math.</td><td class="px-6 py-4">Native UI with automated calculation.</td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-800/30">
+                                        <td class="px-6 py-4 font-medium text-white">Authorization</td><td class="px-6 py-4">Scattered email threads.</td><td class="px-6 py-4">Centralized, Workday-native approvals.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- FAQs -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold text-white mb-4">Frequently Asked Questions</h3>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                       <summary class="font-semibold text-sm text-white flex justify-between">Does it execute the Change Order automatically? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                       <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">No. By design, the app enforces strict Segregation of Duties. It digitizes the *authorization* phase. Once fully approved, the purchasing team uses the pristine, authorized request as the blueprint to execute the final Change Order in Workday.</p>
+                    </details>
+                    <details class="group bg-cardbg rounded-lg border border-gray-800 p-4 mb-2 cursor-pointer">
+                       <summary class="font-semibold text-sm text-white flex justify-between">Can users attach supporting documents to the request? <span class="text-cyber group-open:rotate-180 transition-transform">▼</span></summary>
+                       <p class="text-xs text-gray-400 mt-3 pl-2 border-l-2 border-cyber">Yes. The app includes a "Supporting Documentation" section where requesters can attach vendor quotes, emails, or adjustment PDFs directly to the request object.</p>
+                    </details>
+               </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Simple active state toggler for sidebar navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        const mainContainer = document.getElementById('main-container');
+
+        mainContainer.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (mainContainer.scrollTop >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

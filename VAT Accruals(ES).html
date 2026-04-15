@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación BNB: VAT Accruals Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; }
+        .glass-card { 
+            background: rgba(19, 19, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(74, 242, 200, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text { text-shadow: 0 0 12px rgba(74, 242, 200, 0.6); }
+        .glow-border { box-shadow: 0 0 20px rgba(74, 242, 200, 0.25); border: 1px solid #4AF2C8; }
+        
+        /* Snap scrolling for presentation feel */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .snap-slide {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #374151; transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #4AF2C8; transform: scale(1.3); box-shadow: 0 0 10px #4AF2C8; }
+    </style>
+</head>
+<body class="flex overflow-hidden antialiased">
+
+    <!-- Slide Navigation (Right Side Dots) -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#slide-1" class="nav-dot active" title="Introducción"></a>
+        <a href="#slide-2" class="nav-dot" title="El Desafío y la Solución"></a>
+        <a href="#slide-3" class="nav-dot" title="Arquitectura Técnica"></a>
+        <a href="#slide-4" class="nav-dot" title="ROI y Beneficios Clave"></a>
+        <a href="#slide-5" class="nav-dot" title="Guía de Demostración"></a>
+        <a href="#slide-6" class="nav-dot" title="Preguntas Frecuentes (FAQs)"></a>
+    </nav>
+
+    <!-- Main Presentation Container -->
+    <main class="flex-1 snap-container scroll-smooth" id="presentation-container">
+        
+        <!-- Slide 1: Title & Hero -->
+        <section id="slide-1" class="snap-slide flex flex-col justify-center items-center p-10 relative">
+            <div class="absolute top-8 left-8">
+                <h1 class="text-xl font-bold text-white tracking-widest uppercase"><span class="text-cyber">VAT Accruals</span> Automation</h1>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+                <div class="inline-block p-0 rounded-2xl glow-border bg-[#0A0A2E] overflow-hidden mb-6">
+                    <img src="Vat Accruals Logo.png" alt="VAT Accruals Automation Logo" class="w-32 h-32 object-cover" onerror="this.src='https://via.placeholder.com/128x128.png?text=VAT'">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">VAT Accruals <span class="text-cyber glow-text">Automation</span></h1>
+                <p class="text-2xl text-gray-300 font-light max-w-2xl mx-auto">Automatice las provisiones de IVA para un cumplimiento, precisión y eficiencia perfectos en su cierre financiero.</p>
+                
+                <div class="flex justify-center gap-6 mt-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i class="fas fa-check-circle text-cyber"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Desarrollado en Workday</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i class="fas fa-bolt text-cyber"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Ejecución Zero-Touch</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#slide-2" class="text-gray-500 hover:text-cyber transition-colors">
+                    <i class="fas fa-chevron-down text-3xl"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Value Proposition (Matrix) -->
+        <section id="slide-2" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">La Propuesta de Valor</h2>
+                    <h3 class="text-4xl font-bold text-white">¿Por qué Automatizar las Provisiones de IVA?</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">El proceso de provisión de recibos estándar de Workday es excelente para montos netos, pero deja una brecha crítica en regiones que requieren provisiones de impuestos para recibos no facturados. Nosotros cerramos esa brecha por completo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- The Pain -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-red-500/50">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i class="fas fa-times-circle text-red-400 mr-3"></i> El Problema del "Status Quo"</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i class="fas fa-file-excel"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Cálculos Manuales a Fin de Mes</strong>
+                                    Los equipos de finanzas deben descargar informes manualmente y calcular los montos de IVA en Excel para miles de líneas de bienes recibidos no facturados (GRNI).
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i class="fas fa-search-minus"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Asientos Globales Sin Trazabilidad</strong>
+                                    Los ajustes manuales se publican como diarios masivos y agregados. Cuando los auditores piden ver las órdenes de compra específicas que impulsan esos impuestos, es una pesadilla de conciliación.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- The Pivot -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-cyber glow-border bg-cardbg/90">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i class="fas fa-magic text-cyber mr-3"></i> La Realidad de BNB</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i class="fas fa-robot"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Automatización Invisible</strong>
+                                    Se ejecuta completamente en segundo plano. Detecta líneas con códigos de impuestos y crea automáticamente los asientos exactos de provisión de IVA de forma simultánea.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i class="fas fa-link"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Trazabilidad de Auditoría Perfecta</strong>
+                                    Cada línea de diario de IVA automatizada hace referencia explícita a la línea de Orden de Compra y al Recibo originales, haciendo que las auditorías sean instantáneas.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Architecture & ICP -->
+        <section id="slide-3" class="snap-slide flex flex-col justify-center p-10">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Calificación y Alcance</h2>
+                    <h3 class="text-4xl font-bold text-white">Arquitectura Técnica</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ICP -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="w-12 h-12 bg-cardbg rounded-full flex items-center justify-center mb-4 border border-cyber/30">
+                            <i class="fas fa-crosshairs text-xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Perfil del Cliente Ideal</h4>
+                        <p class="text-sm text-gray-400 mb-4">Organizaciones que operan en regiones con alta carga de IVA (como la UE), con altos volúmenes de Órdenes de Compra y una brecha sistémica de tiempo entre la recepción de bienes y la facturación del proveedor.</p>
+                        <div class="bg-green-900/20 border border-green-500/30 p-3 rounded-lg">
+                            <p class="text-xs text-green-400 font-semibold"><i class="fas fa-check-circle mr-1"></i> SKUs REQUERIDOS</p>
+                            <p class="text-sm text-white mt-1">Core Financials, Procurement</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Breakdown -->
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border-l-4 border-l-cyber bg-gradient-to-r from-cardbg to-navy">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-navy rounded-xl glow-border flex items-center justify-center">
+                                <i class="fas fa-cogs text-2xl text-cyber"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-white">Bajo el Capó</h4>
+                                <p class="text-sm text-cyber">Cómo se dispara la automatización sin fricciones.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-project-diagram text-gray-500 mr-2"></i> Integración del Proceso de Negocio</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">La app se integra de manera nativa añadiendo un paso de Servicio de Orquestación directamente en el proceso de negocio estándar <code>Receipt Accrual Event</code>.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-sliders-h text-gray-500 mr-2"></i> Enrutamiento de Libros Contables</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">A través de la tarea <code>View VAT Accruals Automation Configuration</code>, los admins pueden habilitar empresas específicas y definir Cuentas Contables de IVA personalizadas por entidad.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-shield-alt text-gray-500 mr-2"></i> Validación Línea por Línea</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">La automatización evalúa cada línea individualmente. Solo las líneas que contienen un código de impuesto válido generarán un asiento de provisión. Las líneas vacías se ignoran de forma segura.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-history text-gray-500 mr-2"></i> Reversiones Reflejadas</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Si un usuario ejecuta la tarea de provisión dos veces para el mismo período, la app cancela de forma segura el diario existente antes de publicar el nuevo, o emite una entrada de reversión para asegurar la integridad del GL.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: ROI & Key Benefits -->
+        <section id="slide-4" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Impacto de Negocio</h2>
+                    <h3 class="text-4xl font-bold text-white">Retorno de Inversión (ROI)</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Automatizar las provisiones de IVA no se trata solo de ahorrar tiempo, se trata de eliminar fundamentalmente los riesgos en su cierre financiero y escalar sus operaciones contables sin agregar personal.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-hourglass-half text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Acelerar el Cierre de Mes</h4>
+                        <p class="text-sm text-gray-400">Recupera días de esfuerzo manual durante el cierre de fin de mes al eliminar instantáneamente las matemáticas basadas en Excel para miles de líneas GRNI.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-clipboard-check text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Cero Riesgo de Auditoría</h4>
+                        <p class="text-sm text-gray-400">Proporciona asientos de provisión de IVA claros y trazables vinculados directamente a las transacciones de origen (Órdenes de Compra y Recibos originales).</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-chart-line text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Operaciones Escalables</h4>
+                        <p class="text-sm text-gray-400">Asegura contabilizaciones precisas de provisiones de IVA perfectamente alineadas con los requisitos regulatorios de múltiples países.</p>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-coins text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Precisión Financiera</h4>
+                        <p class="text-sm text-gray-400">Previene errores costosos en la declaración de impuestos y garantiza un 100% de precisión sistémica eliminando las vulnerabilidades de la entrada manual.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 glass-card p-8 rounded-2xl flex items-center justify-between bg-gradient-to-r from-cardbg to-navy">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">El Valor Estratégico</h4>
+                        <p class="text-sm text-gray-300 max-w-4xl">Al pasar de un proceso de cálculo manual fuera de línea a una automatización nativa basada en eventos, los equipos de finanzas eliminan la entrada de datos repetitiva y quedan libres para redirigir su enfoque hacia el análisis estratégico.</p>
+                    </div>
+                    <div class="hidden md:flex flex-shrink-0 w-16 h-16 rounded-full bg-cyber/10 items-center justify-center border border-cyber/50 ml-6">
+                        <i class="fas fa-check-double text-2xl text-cyber"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Demo Playbook (VISUAL LAYOUT) -->
+        <section id="slide-5" class="snap-slide flex flex-col justify-center p-10 overflow-y-auto">
+            <div class="max-w-7xl mx-auto w-full py-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Guía de Ejecución</h2>
+                        <h3 class="text-4xl font-bold text-white">Playbook de Demostración para Consultores</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-5 py-3 bg-cardbg rounded-xl border border-gray-700 text-sm font-bold text-gray-300 shadow-lg">
+                            <i class="fas fa-stopwatch text-cyber mr-2 text-lg"></i> 15 min demo - 15 min Q&A
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-20">
+                    
+                    <!-- Step 1: The Standard Action -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cyber text-navy font-bold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(74,242,200,0.5)]">1</div>
+                                <h4 class="font-bold text-white text-2xl">La Acción Estándar</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Acción:</span> 
+                                <span class="text-gray-300 text-sm">Ejecute 'Create Receipt Accrual' para una empresa y período específicos.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"La característica más poderosa de esta aplicación es que no hay una nueva interfaz que aprender. Los equipos de finanzas simplemente ejecutan su proceso estándar para los bienes recibidos que aún no han sido facturados. Esa acción estándar es la que activa nuestra inteligencia."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="vat-demo-1.png" alt="Create Receipt Accrual Task" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner" onerror="this.src='vat-demo-1.jpg'; this.onerror=function(){this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+vat-demo-1';};">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Contexto</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Muestre a la audiencia que simplemente está seleccionando la empresa y el período. Señale la línea de la orden de compra que se ha recibido pero aún no facturado.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: The Background Automation -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="vat-demo-2.png" alt="Find Journals Task" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='vat-demo-2.jpg'; this.onerror=function(){this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+vat-demo-2';};">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Contexto</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">La app se ejecuta de forma invisible. Navegue a 'Find Journals' para demostrar al cliente que la automatización detectó exitosamente el evento y generó el diario de IVA en segundo plano.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">2</div>
+                                <h4 class="font-bold text-white text-2xl">La Automatización en Segundo Plano</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Acción:</span> 
+                                <span class="text-gray-300 text-sm">Abra 'Find Journals' para la empresa específica para verificar que la automatización del IVA se disparó.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Workday estándar solo provisiona el monto neto. Pero ejecutándose de forma totalmente invisible en segundo plano, nuestra app comprueba cada línea de la orden de compra buscando un código de impuestos válido. Cuando lo encuentra, calcula y publica automáticamente la provisión de IVA."</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: The Audit Trail -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">3</div>
+                                <h4 class="font-bold text-white text-2xl">Demostrar la Pista de Auditoría</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Acción:</span> 
+                                <span class="text-gray-300 text-sm">Abra el diario generado para mostrar la precisión de los impuestos a nivel de línea y los vínculos de auditoría.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Aquí está la magia. En lugar de asientos manuales y de sumas globales sin trazabilidad hechos por un analista en Excel, obtiene entradas perfectas generadas por el sistema. Note el cálculo del 20% de impuestos y cómo cada línea del diario se vincula explícitamente a la Orden de Compra original. Hace que las auditorías sean indoloras."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="vat-demo-4.png" alt="Journal Details showing VAT" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='vat-demo-4.jpg'; this.onerror=function(){this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+vat-demo-4';};">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Contexto</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Resalte el porcentaje específico (p. ej., 20%) extraído de la línea de la orden de compra, y enfatice el vínculo explícito de vuelta a la transacción de origen: la prueba definitiva del valor de la app para los auditores.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: FAQs -->
+        <section id="slide-6" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="mb-12 text-center">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Defendiendo la Propuesta</h2>
+                    <h3 class="text-4xl font-bold text-white uppercase tracking-tight">Preguntas Frecuentes (FAQs)</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Por qué no veo una tarea separada de "Automatización de IVA"?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                La aplicación está totalmente integrada en el flujo de trabajo existente de Workday. Actúa como un oyente de eventos. Se ejecuta de manera completamente transparente en segundo plano cada vez que el equipo de finanzas ejecuta la tarea estándar 'Create Receipt Accrual'. Esto significa cero gestión del cambio para los usuarios finales.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Cómo confirmo si la provisión de IVA se contabilizó correctamente?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Simplemente use la tarea estándar <code>Find Journals</code> en Workday y filtre por "VAT Accruals Automation" en el campo de Origen del Diario (Journal Source). Verá cada entrada perfectamente mapeada a su orden de compra de origen.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Qué pasa si una línea de la Orden de Compra no tiene un código de impuestos?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                La aplicación evalúa cada línea individualmente. Solo las líneas con códigos de impuestos válidos generarán una entrada de provisión de IVA. Las líneas sin un código de impuestos son ignoradas de forma segura, previniendo cualquier error de procesamiento o entradas en blanco.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Por qué la automatización no se ejecutó para una empresa determinada?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Por diseño, la aplicación solo se ejecuta para entidades explícitamente configuradas para usarla. Los administradores deben usar la tarea <code>View VAT Accruals Automation Configuration</code> para habilitar las subsidiarias específicas donde las regulaciones locales requieren estas provisiones de impuestos.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Qué ocurre si ejecuto la tarea de provisión dos veces para el mismo período?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Para evitar el doble conteo, la aplicación localiza y cancela automáticamente el diario de IVA existente antes de publicar el nuevo. Si la configuración de su tenant restringe la cancelación de diarios, el sistema emitirá automáticamente una entrada de reversión reflejada en su lugar para mantener la integridad del Libro Mayor (GL).
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const dots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('.snap-slide');
+        const mainContainer = document.getElementById('presentation-container');
+
+        const observerOptions = {
+            root: mainContainer,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

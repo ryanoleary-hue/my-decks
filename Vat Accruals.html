@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNB Presentation: VAT Accruals Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; }
+        .glass-card { 
+            background: rgba(19, 19, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(74, 242, 200, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text { text-shadow: 0 0 12px rgba(74, 242, 200, 0.6); }
+        .glow-border { box-shadow: 0 0 20px rgba(74, 242, 200, 0.25); border: 1px solid #4AF2C8; }
+        
+        /* Snap scrolling for presentation feel */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .snap-slide {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #374151; transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #4AF2C8; transform: scale(1.3); box-shadow: 0 0 10px #4AF2C8; }
+    </style>
+</head>
+<body class="flex overflow-hidden antialiased">
+
+    <!-- Slide Navigation (Right Side Dots) -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#slide-1" class="nav-dot active" title="Introduction"></a>
+        <a href="#slide-2" class="nav-dot" title="The Challenge & Solution"></a>
+        <a href="#slide-3" class="nav-dot" title="Technical Architecture"></a>
+        <a href="#slide-4" class="nav-dot" title="ROI & Key Benefits"></a>
+        <a href="#slide-5" class="nav-dot" title="Demo Playbook"></a>
+        <a href="#slide-6" class="nav-dot" title="Frequently Asked Questions (FAQ's)"></a>
+    </nav>
+
+    <!-- Main Presentation Container -->
+    <main class="flex-1 snap-container scroll-smooth" id="presentation-container">
+        
+        <!-- Slide 1: Title & Hero -->
+        <section id="slide-1" class="snap-slide flex flex-col justify-center items-center p-10 relative">
+            <div class="absolute top-8 left-8">
+                <h1 class="text-xl font-bold text-white tracking-widest"><span class="text-cyber uppercase">BNB</span> MARKETPLACE</h1>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+                <div class="inline-block p-0 rounded-2xl glow-border bg-[#0A0A2E] overflow-hidden mb-6">
+                    <img src="Vat Accruals Logo.png" alt="VAT Accruals Automation Logo" class="w-32 h-32 object-cover" onerror="this.src='https://via.placeholder.com/128x128.png?text=VAT'">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">VAT Accruals <span class="text-cyber glow-text">Automation</span></h1>
+                <p class="text-2xl text-gray-300 font-light max-w-2xl mx-auto">Automate VAT accruals for seamless compliance, accuracy, and efficiency in your financial close.</p>
+                
+                <div class="flex justify-center gap-6 mt-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i class="fas fa-check-circle text-cyber"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Built on Workday</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i class="fas fa-bolt text-cyber"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Zero-Touch Execution</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#slide-2" class="text-gray-500 hover:text-cyber transition-colors">
+                    <i class="fas fa-chevron-down text-3xl"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Value Proposition (Matrix) -->
+        <section id="slide-2" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">The Value Proposition</h2>
+                    <h3 class="text-4xl font-bold text-white">Why VAT Accruals Automation?</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Workday's standard receipt accrual process is excellent for net amounts, but it leaves a critical gap in regions requiring tax accruals for uninvoiced receipts. We close that gap completely.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- The Pain -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-red-500/50">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i class="fas fa-times-circle text-red-400 mr-3"></i> The "Status Quo" Pain</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i class="fas fa-file-excel"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Manual Month-End Math</strong>
+                                    Finance teams must manually download reports and calculate VAT amounts in Excel for thousands of GRNI (Goods Received Not Invoiced) lines.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i class="fas fa-search-minus"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Untraceable "Lump Sum" Journals</strong>
+                                    Manual adjustments are posted as massive, aggregated journals. When auditors ask to see the specific POs driving those taxes, it's a reconciliation nightmare.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- The Pivot -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-cyber glow-border bg-cardbg/90">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i class="fas fa-magic text-cyber mr-3"></i> The BNB Reality</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i class="fas fa-robot"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Invisible Automation</strong>
+                                    Runs completely in the background. It detects lines with tax codes and automatically creates the exact VAT accrual entries simultaneously.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i class="fas fa-link"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Perfect Audit Traceability</strong>
+                                    Every single automated VAT journal line explicitly references the original Purchase Order line and Receipt, making audits instantaneous.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Architecture & ICP -->
+        <section id="slide-3" class="snap-slide flex flex-col justify-center p-10">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Qualification & Scope</h2>
+                    <h3 class="text-4xl font-bold text-white">Technical Architecture</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ICP -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="w-12 h-12 bg-cardbg rounded-full flex items-center justify-center mb-4 border border-cyber/30">
+                            <i class="fas fa-crosshairs text-xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Ideal Customer Profile</h4>
+                        <p class="text-sm text-gray-400 mb-4">Organizations operating in EU/VAT-heavy regions with high Purchase Order volumes and a systemic timing gap between goods receipt and vendor invoicing.</p>
+                        <div class="bg-green-900/20 border border-green-500/30 p-3 rounded-lg">
+                            <p class="text-xs text-green-400 font-semibold"><i class="fas fa-check-circle mr-1"></i> REQUIRED SKUs</p>
+                            <p class="text-sm text-white mt-1">Core Financials, Procurement</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Breakdown -->
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border-l-4 border-l-cyber bg-gradient-to-r from-cardbg to-navy">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-navy rounded-xl glow-border flex items-center justify-center">
+                                <i class="fas fa-cogs text-2xl text-cyber"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-white">Under the Hood</h4>
+                                <p class="text-sm text-cyber">How the automation triggers seamlessly.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-project-diagram text-gray-500 mr-2"></i> Business Process Integration</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">The app seamlessly integrates by adding a native Orchestration Service step directly into the standard <code>Receipt Accrual Event</code> business process.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-sliders-h text-gray-500 mr-2"></i> Flexible Ledger Routing</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Via the <code>View VAT Accruals Automation Configuration</code> task, admins can explicitly enable specific companies and define custom destination VAT Ledger Accounts per company.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-shield-alt text-gray-500 mr-2"></i> Line-by-Line Validation</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">The automation evaluates every line individually. Only lines containing a valid tax code will generate a VAT accrual entry. Empty lines are safely bypassed.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-history text-gray-500 mr-2"></i> Mirrored Reversals</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">If a user runs the accrual task twice for the same period, the app safely cancels the existing journal before posting the new one, or issues a reversal entry to ensure GL integrity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: ROI & Key Benefits -->
+        <section id="slide-4" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Business Impact</h2>
+                    <h3 class="text-4xl font-bold text-white">Return on Investment</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Automating VAT accruals isn't just about saving time—it's about fundamentally de-risking your financial close and scaling your accounting operations without adding headcount.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-hourglass-half text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Expedite Month-End</h4>
+                        <p class="text-sm text-gray-400">Reclaims days of manual effort during month-end close by instantly eliminating Excel-based math for thousands of GRNI lines.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-clipboard-check text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Zero Audit Risk</h4>
+                        <p class="text-sm text-gray-400">Provides clear, traceable VAT accrual entries linked directly to source transactions (original Purchase Orders and Receipts).</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-chart-line text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Scalable Operations</h4>
+                        <p class="text-sm text-gray-400">Ensures accurate VAT accrual postings perfectly aligned with multi-country regulatory requirements, allowing Shared Services to scale.</p>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i class="fas fa-coins text-2xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Financial Accuracy</h4>
+                        <p class="text-sm text-gray-400">Prevents costly tax reporting errors and guarantees 100% systematic precision by eliminating manual entry vulnerabilities.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 glass-card p-8 rounded-2xl flex items-center justify-between bg-gradient-to-r from-cardbg to-navy">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">The Strategic Value</h4>
+                        <p class="text-sm text-gray-300 max-w-4xl">By shifting from a manual, offline calculation process to native event-driven automation, finance teams eliminate rote data entry and are freed to redirect their focus toward strategic analysis and exception handling.</p>
+                    </div>
+                    <div class="hidden md:flex flex-shrink-0 w-16 h-16 rounded-full bg-cyber/10 items-center justify-center border border-cyber/50 ml-6">
+                        <i class="fas fa-check-double text-2xl text-cyber"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Demo Playbook (VISUAL LAYOUT) -->
+        <section id="slide-5" class="snap-slide flex flex-col justify-center p-10 overflow-y-auto">
+            <div class="max-w-7xl mx-auto w-full py-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Execution Guide</h2>
+                        <h3 class="text-4xl font-bold text-white">Consultant Demo Playbook</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-5 py-3 bg-cardbg rounded-xl border border-gray-700 text-sm font-bold text-gray-300 shadow-lg">
+                            <i class="fas fa-stopwatch text-cyber mr-2 text-lg"></i> 5 Min Demo (Focus on backend impact)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-20">
+                    
+                    <!-- Step 1: The Standard Action -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cyber text-navy font-bold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(74,242,200,0.5)]">1</div>
+                                <h4 class="font-bold text-white text-2xl">The Standard Action</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Run 'Create Receipt Accrual' for a specific company and period.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"The most powerful feature of this app is that there is no new interface to learn. Finance teams simply run their standard Receipt Accrual process for goods that are received but not invoiced. That standard action is what triggers our intelligence."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <!-- INSERT SCREENSHOT 1 HERE -->
+                                <img src="vat-demo-1.png" alt="Create Receipt Accrual Task" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+vat-demo-1.png'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Show the audience that you are simply selecting the company and the period. Point out the PO line that has been receipted but not yet invoiced.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: The Background Automation -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <!-- INSERT SCREENSHOT 2 HERE -->
+                                <img src="vat-demo-2.png" alt="Find Journals Task" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+vat-demo-2.png'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">The app runs invisibly. Navigate to 'Find Journals' to prove to the client that the automation successfully detected the event and generated the VAT journal in the background.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">2</div>
+                                <h4 class="font-bold text-white text-2xl">The Background Automation</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Open 'Find Journals' for the specific company to verify the VAT automation was triggered.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Standard Workday only accrues the net amount. But running entirely invisibly in the background right now, our app is checking every single PO line for a valid tax code. When it finds one, it automatically calculates and posts the VAT accrual."</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: The Audit Trail -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">3</div>
+                                <h4 class="font-bold text-white text-2xl">Prove the Audit Trail</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Open the generated journal to show the line-level tax precision and audit links.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Here is the magic. Instead of manual, untraceable lump-sum postings done by an analyst in Excel, you get perfect system-generated entries. Notice the 20% tax calculation and how every single journal line explicitly links back to the original Purchase Order line. It makes audits completely painless."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <!-- INSERT SCREENSHOT 3 HERE -->
+                                <img src="vat-demo-3.png" alt="Journal Details showing VAT" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+vat-demo-3.png'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Highlight the specific percentage (e.g., 20%) extracted from the PO line, and emphasize the explicit link back to the source transaction—the ultimate proof of the app's value to auditors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: FAQs -->
+        <section id="slide-6" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="mb-12 text-center">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Defend The Pitch</h2>
+                    <h3 class="text-4xl font-bold text-white uppercase tracking-tight">Frequently Asked Questions (FAQ's)</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Why don't I see a separate "VAT Automation" task?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                The app is fully integrated into the existing Workday workflow. It acts as an event-listener. It runs completely transparently in the background whenever the finance team executes the standard 'Create Receipt Accrual' task. This means zero change management for end users.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            How do I confirm whether the VAT accrual posted successfully?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Simply use the standard <code>Find Journals</code> task in Workday and filter for "VAT Accruals Automation" in the Journal Source field. You will see every entry perfectly mapped to its source PO.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            What if a PO line doesn't have a tax code?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                The application evaluates each line individually. Only lines with valid tax codes will generate a VAT accrual entry. Lines without a tax code are safely ignored, preventing any processing errors or blank entries.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Why didn't the automation run for a certain company?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                By design, the app only runs for entities explicitly configured to use it. Administrators must use the <code>View VAT Accruals Automation Configuration</code> task to enable the specific subsidiaries where local regulations require these tax accruals.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            What happens if I run the accrual task twice for the same period?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                To prevent double-counting, the application automatically locates and cancels the existing VAT journal before posting the new one. If your tenant configuration restricts journal cancellation, the system will automatically issue a mirrored reversal entry instead to maintain GL integrity.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Intersection Observer to highlight the active dot in the side navigation
+        const dots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('.snap-slide');
+        const mainContainer = document.getElementById('presentation-container');
+
+        const observerOptions = {
+            root: mainContainer,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

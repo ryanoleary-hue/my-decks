@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNB Presentation: Training Lifecycle Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; }
+        .glass-card { 
+            background: rgba(19, 19, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(74, 242, 200, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text { text-shadow: 0 0 12px rgba(74, 242, 200, 0.6); }
+        .glow-border { box-shadow: 0 0 20px rgba(74, 242, 200, 0.25); border: 1px solid #4AF2C8; }
+        
+        /* Snap scrolling for presentation feel */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .snap-slide {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #374151; transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #4AF2C8; transform: scale(1.3); box-shadow: 0 0 10px #4AF2C8; }
+    </style>
+</head>
+<body class="flex overflow-hidden antialiased">
+
+    <!-- Slide Navigation (Right Side Dots) -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#slide-1" class="nav-dot active" title="Introduction"></a>
+        <a href="#slide-2" class="nav-dot" title="The Challenge & Solution"></a>
+        <a href="#slide-3" class="nav-dot" title="Technical Architecture"></a>
+        <a href="#slide-4" class="nav-dot" title="ROI & Key Benefits"></a>
+        <a href="#slide-5" class="nav-dot" title="Demo Playbook"></a>
+        <a href="#slide-6" class="nav-dot" title="Frequently Asked Questions (FAQ's)"></a>
+    </nav>
+
+    <!-- Main Presentation Container -->
+    <main class="flex-1 snap-container scroll-smooth" id="presentation-container">
+        
+        <!-- Slide 1: Title & Hero -->
+        <section id="slide-1" class="snap-slide flex flex-col justify-center items-center p-10 relative">
+            <div class="absolute top-8 left-8">
+                <h1 class="text-xl font-bold text-white tracking-widest"><span class="text-cyber uppercase">BNB</span> MARKETPLACE</h1>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+                <div class="inline-block p-0 rounded-full glow-border overflow-hidden mb-6 w-32 h-32">
+                    <img src="Training Lifecycle Manager Logo.png" alt="Training Lifecycle Manager Logo" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/128x128.png?text=TLM'">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">Training Lifecycle <span class="text-cyber glow-text">Manager</span></h1>
+                <p class="text-2xl text-gray-300 font-light max-w-2xl mx-auto">Bridging the critical gap between training execution and financial control natively in Workday.</p>
+                
+                <div class="flex justify-center gap-6 mt-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i class="fas fa-check-circle text-cyber"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Built on Workday</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i class="fas fa-chart-pie text-cyber"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Smart Arbitration</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#slide-2" class="text-gray-500 hover:text-cyber transition-colors">
+                    <i class="fas fa-chevron-down text-3xl"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Value Proposition (Matrix) -->
+        <section id="slide-2" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">The Value Proposition</h2>
+                    <h3 class="text-4xl font-bold text-white">The "Planning vs. Execution" Gap</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Standard Workday Learning handles the execution side beautifully—catalogs, scheduling, and enrollments. But the complex logic required to capture custom requests and arbitrate those needs against a strict budget falls outside standard configuration.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- The Pain -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-red-500/50">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i class="fas fa-times-circle text-red-400 mr-3"></i> The "Status Quo" Pain</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i class="fas fa-file-excel"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Spreadsheet Chaos</strong>
+                                    Learning teams must manage their training plans, out-of-catalog cost estimations, and budget tracking through a fragmented mess of scattered spreadsheets.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i class="fas fa-eye-slash"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Zero Cost Control</strong>
+                                    Managers approve training requests without real-time visibility into how that specific approval impacts the remaining budget for their supervisory organization.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- The Pivot -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-cyber glow-border bg-cardbg/90">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i class="fas fa-magic text-cyber mr-3"></i> The BNB Reality</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i class="fas fa-balance-scale"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Smart Arbitration Hub</strong>
+                                    A dedicated hub where Admins can view real-time budget metrics (engaged, blocked, remaining) and run mass simulations before approving requests.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i class="fas fa-layer-group"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Unified Request Space</strong>
+                                    Consolidates both in-catalog enrollments and out-of-catalog custom requests (including estimated costs and vendor details) directly inside Workday.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Architecture & ICP -->
+        <section id="slide-3" class="snap-slide flex flex-col justify-center p-10">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Qualification & Scope</h2>
+                    <h3 class="text-4xl font-bold text-white">Architecture & Ideal Customer</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ICP -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="w-12 h-12 bg-cardbg rounded-full flex items-center justify-center mb-4 border border-cyber/30">
+                            <i class="fas fa-crosshairs text-xl text-cyber"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Ideal Customer Profile</h4>
+                        <p class="text-sm text-gray-400 mb-4">Organizations relying on scattered spreadsheets to track training costs prior to course enrollment, and those struggling to manage out-of-catalog requests alongside standard items.</p>
+                        <div class="bg-green-900/20 border border-green-500/30 p-3 rounded-lg">
+                            <p class="text-xs text-green-400 font-semibold"><i class="fas fa-check-circle mr-1"></i> REQUIRED SKUs</p>
+                            <p class="text-sm text-white mt-1">Core HCM, Workday Learning</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Breakdown -->
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border-l-4 border-l-cyber bg-gradient-to-r from-cardbg to-navy">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-navy rounded-xl glow-border flex items-center justify-center">
+                                <i class="fas fa-cogs text-2xl text-cyber"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-white">Under the Hood</h4>
+                                <p class="text-sm text-cyber">Extending Workday Learning capabilities.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-database text-gray-500 mr-2"></i> Custom Objects</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Captures extended variables not native to Workday Learning, such as specific Out-of-Catalog attributes: Estimated Costs, Content Provider, Unit of Measure, and Currency.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-sitemap text-gray-500 mr-2"></i> Hierarchy Integration</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Directly leverages Core HCM Supervisory Organizations and Job Profiles to allow managers to bulk-request training for specific teams or target groups.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-chart-bar text-gray-500 mr-2"></i> Budget Configuration</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">A dedicated configuration UI allows admins to define budgets per organization, create Cost Categories, Subcategories, and Training Reasons that populate the request forms.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm"><i class="fas fa-calculator text-gray-500 mr-2"></i> Real-time Aggregation</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Dynamic logic tracks requests through statuses (Consumed, Engaged, Blocked) to present live remaining balances inside the Arbitration Hub waterfall chart.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: TLM vs Standard Workday -->
+        <section id="slide-4" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Direct Comparison</h2>
+                    <h3 class="text-4xl font-bold text-white">Workday Standard vs. TLM</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Workday Learning lacks the financial "Brain" prior to execution. TLM acts as the planning engine.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden border border-gray-700">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-navy border-b border-gray-700">
+                                <th class="p-5 font-bold text-white w-1/3">Feature / Trigger</th>
+                                <th class="p-5 font-bold text-gray-400 w-1/3 border-l border-gray-700 bg-black/20">Standard Workday</th>
+                                <th class="p-5 font-bold text-cyber w-1/3 border-l border-cyber/50 bg-cyber/10">BNB Value Add (TLM)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="hover:bg-cardbg transition">
+                                <td class="p-5 text-white font-semibold">Budget Visibility</td>
+                                <td class="p-5 text-gray-400 border-l border-gray-800 bg-black/20 text-sm">Tracks course completion, but not financial consumption against limits.</td>
+                                <td class="p-5 text-gray-200 border-l border-cyber/30 bg-cyber/5 text-sm"><strong class="text-cyber">Waterfall Dashboard:</strong> Real-time visual of Total, Consumed, Blocked, and Remaining funds.</td>
+                            </tr>
+                            <tr class="hover:bg-cardbg transition">
+                                <td class="p-5 text-white font-semibold">Decision Making</td>
+                                <td class="p-5 text-gray-400 border-l border-gray-800 bg-black/20 text-sm">Linear Approval: Simple hierarchy-based steps without financial context.</td>
+                                <td class="p-5 text-gray-200 border-l border-cyber/30 bg-cyber/5 text-sm"><strong class="text-cyber">Arbitration & Simulation:</strong> Admins run mass "What-If" simulations on the budget before approving requests.</td>
+                            </tr>
+                            <tr class="hover:bg-cardbg transition">
+                                <td class="p-5 text-white font-semibold">Non-Catalog Requests</td>
+                                <td class="p-5 text-gray-400 border-l border-gray-800 bg-black/20 text-sm">Unstructured: Usually just a basic text field.</td>
+                                <td class="p-5 text-gray-200 border-l border-cyber/30 bg-cyber/5 text-sm"><strong class="text-cyber">Cost Forecasting:</strong> Captures estimated costs, vendor data, and currency upfront for precise planning.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Demo Playbook (VISUAL LAYOUT) -->
+        <section id="slide-5" class="snap-slide flex flex-col justify-center p-10 overflow-y-auto">
+            <div class="max-w-7xl mx-auto w-full py-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Execution Guide</h2>
+                        <h3 class="text-4xl font-bold text-white">Consultant Demo Playbook</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-5 py-3 bg-cardbg rounded-xl border border-gray-700 text-sm font-bold text-gray-300 shadow-lg">
+                            <i class="fas fa-stopwatch text-cyber mr-2 text-lg"></i> Showcase the 3 Core Personas
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-20">
+                    
+                    <!-- Step 1: Employee -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cyber text-navy font-bold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(74,242,200,0.5)]">1</div>
+                                <h4 class="font-bold text-white text-2xl">The Employee Experience</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Navigate to the Learning Hub and create an "Out-of-Catalog" training request.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Show the audience the dynamic form. By checking the 'Out of Catalog' box, the form instantly adapts to require content provider details, estimated costs, and currency—ensuring we capture financial data at the source."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="TLM-EmployeeViewReq.png" alt="Employee Training Request Form" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+TLM-EmployeeViewReq.png'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Highlight how employees can easily submit ad-hoc needs with required financial forecasting embedded directly in the request form.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Manager -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="TLM-Request training need as employee.png" alt="Manager Target Group Allocation" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+TLM-Request+training+need+as+employee.png'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Show the manager view where training needs can be created for specific team members, aggregating requests to save time.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">2</div>
+                                <h4 class="font-bold text-white text-2xl">The Manager Experience</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Demonstrate creating requests on behalf of targets in bulk (e.g., by Job Profile).</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Highlight how managers don't have to input requests one by one. They can set the number of workers they intend to train on a specific topic and route multiple requests for approval simultaneously."</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Admin (The Magic Moment) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">3</div>
+                                <h4 class="font-bold text-white text-2xl">The Magic Moment: Arbitration</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Open the TLM Admin Hub, showcase the Waterfall Dashboard, and run a mass simulation.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"This is the heart of the app. Show them the waterfall graph displaying Consumed, Engaged, Blocked, and Remaining funds. Then, jump into the Arbitration list, select multiple requests, and run a status-change simulation to prove how it prevents budget overruns before making the approval official."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="TLM-AdminView-Arbitration.png" alt="Admin Waterfall Dashboard" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+TLM-AdminView-Arbitration.png'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2"><i class="fas fa-info-circle mr-2"></i>Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Emphasize the real-time financial tracking and visual breakdown of the training budget statuses (Total, Blocked, Engaged, Consumed).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: FAQs -->
+        <section id="slide-6" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="mb-12 text-center">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Defend The Pitch</h2>
+                    <h3 class="text-4xl font-bold text-white uppercase tracking-tight">Frequently Asked Questions (FAQ's)</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Does this replace Workday Learning?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                No, it augments it. TLM manages the <strong class="text-cyber">planning and arbitration phase</strong> before physical execution. Standard Workday Learning handles the actual delivery, scheduling, and standard catalog enrollments. Once an out-of-catalog request is approved in TLM, the Admin can use the app to re-assign it to an in-catalog course to complete the cycle.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            How does it handle external providers or courses not in our system?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                This is one of TLM's primary strengths. By selecting "Out of Catalog" on the request form, users are prompted with additional fields to capture the vendor, estimated cost, and currency, bringing rogue external requests into the central budget view.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            How is the data secured? Is it an external platform?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                TLM is built natively on <strong>Workday Extend</strong>. The data never leaves the client's Workday tenant. It utilizes the exact same security models, UI frameworks, and organizational structures (Supervisory Orgs, Job Profiles) as their core HCM environment.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Can we track actual costs against these planned budgets?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Yes. Admins can view the percentage of courses with assigned costs and use the enrollment section to assign actual costs to past courses. This closes the loop, allowing organizations to associate their planned budgets with actual final costs.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Intersection Observer to highlight the active dot in the side navigation
+        const dots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('.snap-slide');
+        const mainContainer = document.getElementById('presentation-container');
+
+        const observerOptions = {
+            root: mainContainer,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

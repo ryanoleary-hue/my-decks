@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación BNB: DayTrack for Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; }
+        .glass-card { 
+            background: rgba(19, 19, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(74, 242, 200, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text { text-shadow: 0 0 12px rgba(74, 242, 200, 0.6); }
+        .glow-border { box-shadow: 0 0 20px rgba(74, 242, 200, 0.25); border: 1px solid #4AF2C8; }
+        
+        .snap-container { scroll-snap-type: y mandatory; overflow-y: scroll; height: 100vh; }
+        .snap-slide { scroll-snap-align: start; min-height: 100vh; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #374151; transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #4AF2C8; transform: scale(1.3); box-shadow: 0 0 10px #4AF2C8; }
+    </style>
+</head>
+<body class="flex overflow-hidden antialiased">
+
+    <!-- Slide Navigation (Right Side Dots) -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#slide-1" class="nav-dot active" title="Introducción"></a>
+        <a href="#slide-2" class="nav-dot" title="El Desafío y la Solución"></a>
+        <a href="#slide-3" class="nav-dot" title="Arquitectura Técnica"></a>
+        <a href="#slide-4" class="nav-dot" title="ROI y Beneficios Clave"></a>
+        <a href="#slide-5" class="nav-dot" title="Guía de Demostración"></a>
+        <a href="#slide-6" class="nav-dot" title="Preguntas Frecuentes (FAQs)"></a>
+    </nav>
+
+    <!-- Main Presentation Container -->
+    <main class="flex-1 snap-container scroll-smooth" id="presentation-container">
+        
+        <!-- Slide 1: Title & Hero -->
+        <section id="slide-1" class="snap-slide flex flex-col justify-center items-center p-10 relative">
+            <div class="absolute top-8 left-8">
+                <h1 class="text-xl font-bold text-white tracking-widest uppercase"><span class="text-cyber">DayTrack</span> for Projects</h1>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+                <div class="inline-block p-0 rounded-2xl glow-border bg-[#0A0A2E] overflow-hidden mb-6">
+                    <img src="Day Track For ProjectsLogo.png" alt="DayTrack Logo" class="w-32 h-32 object-cover" onerror="this.src='https://via.placeholder.com/128x128.png?text=DT'">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">DayTrack <span class="text-cyber glow-text">for Projects</span></h1>
+                <p class="text-2xl text-gray-300 font-light max-w-2xl mx-auto">Alineando el registro de tiempo con la realidad de cómo los Servicios Profesionales pronostican y facturan.</p>
+                
+                <div class="flex justify-center gap-6 mt-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i data-lucide="check-circle" class="text-cyber w-5 h-5"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Desarrollado en Workday</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i data-lucide="zap" class="text-cyber w-5 h-5"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Registro sin Fricciones</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#slide-2" class="text-gray-500 hover:text-cyber transition-colors">
+                    <i data-lucide="chevron-down" class="w-8 h-8"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Value Proposition (Matrix) -->
+        <section id="slide-2" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">La Propuesta de Valor</h2>
+                    <h3 class="text-4xl font-bold text-white">¿Por qué DayTrack?</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">El Time Tracking estándar de Workday es inherentemente por hora. Pero las empresas de consultoría y agencias pronostican, gestionan y facturan a sus clientes en <strong>Días</strong>. Obligar a los consultores a traducir sus días en horas causa fricción, resentimiento y costosos errores de facturación.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- The Pain -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-red-500/50">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i data-lucide="x-circle" class="text-red-400 w-6 h-6 mr-3"></i> La Fricción Estándar de Workday</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Traducciones por Hora</strong>
+                                    Los consultores deben calcular manualmente cuántas "horas" equivalen a un día de facturación, lo que lleva a discrepancias entre el tiempo registrado y las cantidades facturadas.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i data-lucide="mouse-pointer-click" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Entrada de Datos Tediosa</strong>
+                                    Seleccionar manualmente el proyecto correcto, fase y tarea para cada entrada individual crea una sobrecarga administrativa que los consultores evitan hasta el último minuto.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- The Pivot -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-cyber glow-border bg-cardbg/90">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i data-lucide="sparkles" class="text-cyber w-6 h-6 mr-3"></i> La Realidad de BNB</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i data-lucide="calendar-days" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Unidades Nativas de "Día"</strong>
+                                    Los empleados registran el tiempo exactamente como lo facturan: utilizando fracciones numéricas (p. ej., 0.5, 1) o etiquetas intuitivas como "Día Completo" o "Medio Día".
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i data-lucide="workflow" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">El Motor de Autocompletado "Vortex"</strong>
+                                    La aplicación rellena automáticamente los worktags de proyecto predeterminados basándose en las asignaciones activas del usuario y en semanas anteriores, reduciendo el tiempo de entrada a segundos.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Architecture & ICP -->
+        <section id="slide-3" class="snap-slide flex flex-col justify-center p-10">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Calificación y Alcance</h2>
+                    <h3 class="text-4xl font-bold text-white">Arquitectura Técnica</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ICP -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="w-12 h-12 bg-cardbg rounded-full flex items-center justify-center mb-4 border border-cyber/30">
+                            <i data-lucide="target" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Perfil del Cliente Ideal</h4>
+                        <p class="text-sm text-gray-400 mb-4">Servicios Profesionales, Consultorías y Agencias Creativas que estiman, asignan y facturan el trabajo del cliente en "Días" en lugar de horas rastreadas.</p>
+                        <div class="bg-green-900/20 border border-green-500/30 p-3 rounded-lg">
+                            <p class="text-xs text-green-400 font-semibold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-4 h-4"></i> SKUs REQUERIDOS</p>
+                            <p class="text-sm text-white mt-1">Core HCM, Time Tracking, Projects</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Breakdown -->
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border-l-4 border-l-cyber bg-gradient-to-r from-cardbg to-navy">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-navy rounded-xl glow-border flex items-center justify-center">
+                                <i data-lucide="settings" class="text-cyber w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-white">Bajo el Capó</h4>
+                                <p class="text-sm text-cyber">Cómo se enlaza DayTrack con Workday.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="layers" class="text-gray-500 w-4 h-4"></i> Interfaz Personalizada, Datos Nativos</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Construida sobre Workday Extend, DayTrack proporciona una interfaz de usuario adaptada con vista semanal, mientras que escribe todas las entradas aprobadas directamente en los bloques estándar de Time Tracking de Workday.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="shield-check" class="text-gray-500 w-4 h-4"></i> Seguridad Heredada</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Al residir dentro del tenant de Workday, la app hereda perfectamente sus organizaciones supervisoras, reglas de seguridad de proyectos y enrutamiento de aprobación de procesos de negocio existentes.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="users" class="text-gray-500 w-4 h-4"></i> Capacidades de Anulación del Mánager</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">La app incluye vistas gerenciales dedicadas, permitiendo de forma segura a los líderes de proyectos ver, ingresar o anular las entradas de tiempo diario en nombre de sus reportes directos.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="repeat" class="text-gray-500 w-4 h-4"></i> Flujo de Facturación Continuo</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Al capturar el tiempo exactamente como fue cotizado, DayTrack asegura que los procesos downstream de Project Billing sean precisos, eliminando la necesidad de auditar manualmente partes de horas antes de facturar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: ROI & Key Benefits -->
+        <section id="slide-4" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Impacto de Negocio</h2>
+                    <h3 class="text-4xl font-bold text-white">Retorno de Inversión (ROI)</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">DayTrack impacta directamente en la rentabilidad de las organizaciones de Servicios Profesionales al tapar las fugas de ingresos causadas por procesos de registro de tiempo retrasados, inexactos o frustrantes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="banknote" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Flujo de Caja Acelerado</h4>
+                        <p class="text-sm text-gray-400">Entradas basadas en días precisas significan menos auditorías manuales de facturas y correcciones, lo que lleva a ciclos de facturación más rápidos y pagos de clientes más ágiles.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="smile" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Alta Adopción del Usuario</h4>
+                        <p class="text-sm text-gray-400">Al reemplazar los tediosos relojes horarios con etiquetas intuitivas y lógica de autocompletado, el cumplimiento de los partes de horas se dispara en toda la consultora.</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="bar-chart-3" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Optimización de Recursos</h4>
+                        <p class="text-sm text-gray-400">Los jefes de proyecto obtienen visibilidad en tiempo real (basada en días) del esfuerzo y el ritmo de gasto, lo que les permite ajustar asignaciones proactivamente.</p>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="plug" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Cero Riesgo de Integración</h4>
+                        <p class="text-sm text-gray-400">Elimina la necesidad de comprar e integrar herramientas costosas de terceros (PSA). Mantenga a toda su fuerza laboral nativamente dentro del ecosistema Workday.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 glass-card p-8 rounded-2xl flex items-center justify-between bg-gradient-to-r from-cardbg to-navy">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">El Valor Estratégico</h4>
+                        <p class="text-sm text-gray-300 max-w-4xl">Al proporcionar una experiencia de registro de tiempo adaptada y sin fricciones que se alinea con las realidades comerciales, DayTrack convierte los partes de horas de una carga administrativa en un motor confiable en tiempo real para los ingresos y la planificación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Demo Playbook (VISUAL LAYOUT) -->
+        <section id="slide-5" class="snap-slide flex flex-col justify-center p-10 overflow-y-auto">
+            <div class="max-w-7xl mx-auto w-full py-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Guía de Ejecución</h2>
+                        <h3 class="text-4xl font-bold text-white">Playbook de Demostración para Consultores</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-5 py-3 bg-cardbg rounded-xl border border-gray-700 text-sm font-bold text-gray-300 shadow-lg">
+                            <i data-lucide="timer" class="text-cyber w-5 h-5 inline mr-2 align-middle"></i> 15 min demo - 15 min Q&A
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-20">
+                    
+                    <!-- Step 1: The Employee Entry -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cyber text-navy font-bold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(74,242,200,0.5)]">1</div>
+                                <h4 class="font-bold text-white text-2xl">El Registro del Empleado</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Acción:</span> 
+                                <span class="text-gray-300 text-sm">Abra la tarea 'Enter Worker Time by Days'. Muestre la interfaz de 'semana a simple vista'.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Los consultores no piensan en horas; piensan en días. Muéstreles cómo pueden simplemente escribir '1' para un día completo, o usar las etiquetas intuitivas. No hay fichajes de reloj, ni matemáticas manuales para averiguar cuántas horas equivalen a un día facturable."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="DTFP-EntertimebyDays.png" alt="Employee Time Entry UI" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner" onerror="this.src='DTFP-EntertimebyDays.jpg'; this.onerror=function(){this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Missing+DTFP-EntertimebyDays';};">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Contexto</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Concéntrese en la simplicidad de la UI. Es una cuadrícula limpia diseñada específicamente para la entrada rápida y masiva de unidades diarias en lugar de navegar por complejos bloques de tiempo por hora.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Vortex Auto-Fill -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="DTFP-PIC3.png" alt="Vortex Auto-Fill Engine" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Insert+Vortex+Auto-Fill+Screenshot'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Contexto</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Destaque la automatización. El sistema recuerda en qué proyectos estaba trabajando el consultor la semana pasada y automáticamente alinea esos worktags, eliminando por completo los pasos de búsqueda y selección manual.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">2</div>
+                                <h4 class="font-bold text-white text-2xl">El Motor de Autocompletado "Vortex"</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Acción:</span> 
+                                <span class="text-gray-300 text-sm">Demuestre cómo la app extrae automáticamente las entradas de tiempo o asignaciones de proyectos anteriores.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"La característica 'Vortex' es un enorme ahorro de tiempo. Al rellenar automáticamente los Worktags de proyecto predeterminados, aniquila la fatiga por entrada de datos y reduce drásticamente las facturaciones mal asignadas."</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Manager Oversight -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">3</div>
+                                <h4 class="font-bold text-white text-2xl">Supervisión del Mánager</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Acción:</span> 
+                                <span class="text-gray-300 text-sm">Cambie a la vista de Mánager. Muestre cómo pueden ver datos agregados del equipo y anular o ingresar tiempo para ellos.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Los mánagers no esperan hasta el final de la semana. Obtienen visibilidad en tiempo real y basada en días del esfuerzo de su equipo. Si un empleado está fuera o se olvidó de enviar su parte de horas, el mánager puede intervenir de forma segura e ingresar o anular el tiempo directamente."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="DTFP-EnterTimeForWorker.png" alt="Manager Oversight UI" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Insert+Manager+View+Screenshot'">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Contexto</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Muestre la tarea 'Enter Time for Worker'. Demuestre que los mánagers pueden seleccionar sin problemas a cualquiera de sus reportes directos para ver, registrar o anular de forma segura sus entradas de tiempo diario.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: FAQs -->
+        <section id="slide-6" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="mb-12 text-center">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Defendiendo la Propuesta</h2>
+                    <h3 class="text-4xl font-bold text-white uppercase tracking-tight">Preguntas Frecuentes (FAQs)</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Los usuarios todavía tienen que ingresar horas de inicio/fin o el total de horas?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                No. Ese es el valor central de DayTrack. Los empleados registran el tiempo directamente utilizando unidades diarias, tales como fracciones numéricas (p. ej., 1, 0.5) o etiquetas personalizables como "Día Completo" o "Medio Día". Esto se alinea perfectamente con la forma en que el negocio cotiza y factura a sus clientes.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Cómo exactamente la aplicación acelera el proceso de entrada de tiempo?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Acelera la experiencia de tres maneras: una cuadrícula limpia de "semana a simple vista" en lugar de vistas día por día, una opción de autocompletado que extrae instantáneamente los proyectos de semanas anteriores, y la población automática "Vortex" de Worktags de proyecto predeterminados para reducir drásticamente la búsqueda manual.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Pueden los mánagers ver y editar el esfuerzo diario de su equipo en los proyectos?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Sí. La app proporciona tareas adaptadas que empoderan a los mánagers para ver, ingresar o anular de manera segura las entradas de tiempo diario en nombre de sus reportes directos. Esto asegura que la facturación no se retrase si un consultor olvida enviar su parte de horas.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            ¿Esto pasa por alto la seguridad estándar o las aprobaciones de Workday?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Para nada. Debido a que DayTrack está construido de manera nativa sobre Workday Extend, respeta perfectamente todos los perfiles de seguridad de los trabajadores, restricciones de proyectos y cadenas de aprobación de procesos de negocio (business processes) que ya tenga configurados en Workday.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        const dots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('.snap-slide');
+        const mainContainer = document.getElementById('presentation-container');
+
+        const observerOptions = {
+            root: mainContainer,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

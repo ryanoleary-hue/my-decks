@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNB Presentation: Attrition Insights</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0A2E',
+                        cyber: '#4AF2C8',
+                        darknavy: '#06061D',
+                        cardbg: '#13133B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A2E; color: #ffffff; }
+        .glass-card { 
+            background: rgba(19, 19, 59, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(74, 242, 200, 0.15); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text { text-shadow: 0 0 12px rgba(74, 242, 200, 0.6); }
+        .glow-border { box-shadow: 0 0 20px rgba(74, 242, 200, 0.25); border: 1px solid #4AF2C8; }
+        
+        /* Snap scrolling for presentation feel */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .snap-slide {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A2E; }
+        ::-webkit-scrollbar-thumb { background: #4AF2C8; border-radius: 4px; }
+        
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background-color: #374151; transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #4AF2C8; transform: scale(1.3); box-shadow: 0 0 10px #4AF2C8; }
+    </style>
+</head>
+<body class="flex overflow-hidden antialiased">
+
+    <!-- Slide Navigation (Right Side Dots) -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+        <a href="#slide-1" class="nav-dot active" title="Introduction"></a>
+        <a href="#slide-2" class="nav-dot" title="The Challenge & Solution"></a>
+        <a href="#slide-3" class="nav-dot" title="Technical Architecture"></a>
+        <a href="#slide-4" class="nav-dot" title="ROI & Key Benefits"></a>
+        <a href="#slide-5" class="nav-dot" title="Demo Playbook"></a>
+        <a href="#slide-6" class="nav-dot" title="Frequently Asked Questions (FAQ's)"></a>
+    </nav>
+
+    <!-- Main Presentation Container -->
+    <main class="flex-1 snap-container scroll-smooth" id="presentation-container">
+        
+        <!-- Slide 1: Title & Hero -->
+        <section id="slide-1" class="snap-slide flex flex-col justify-center items-center p-10 relative">
+            <div class="absolute top-8 left-8">
+                <h1 class="text-xl font-bold text-white tracking-widest uppercase"><span class="text-cyber">Attrition</span> Insights</h1>
+            </div>
+            
+            <div class="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+                <div class="inline-block p-0 rounded-2xl glow-border bg-[#0A0A2E] overflow-hidden mb-6">
+                    <img src="Attrition Insights Logo.png" alt="Attrition Insights Logo" class="w-32 h-32 object-cover" onerror="this.src='https://via.placeholder.com/128x128.png?text=AI'">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight">Attrition <span class="text-cyber glow-text">Insights</span></h1>
+                <p class="text-2xl text-gray-300 font-light max-w-2xl mx-auto">Transforming historical HR data into predictive, AI-driven turnover forecasts.</p>
+                
+                <div class="flex justify-center gap-6 mt-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i data-lucide="brain-circuit" class="text-cyber w-5 h-5"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Generative AI Brain</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-3">
+                        <i data-lucide="radar" class="text-cyber w-5 h-5"></i>
+                        <span class="text-sm font-semibold tracking-wide uppercase">Predictive Analytics</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#slide-2" class="text-gray-500 hover:text-cyber transition-colors">
+                    <i data-lucide="chevron-down" class="w-8 h-8"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Value Proposition (Matrix) -->
+        <section id="slide-2" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">The Value Proposition</h2>
+                    <h3 class="text-4xl font-bold text-white">Why Attrition Insights?</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Standard reporting tells you who left yesterday. To protect your top talent, you need to know who is likely to leave tomorrow—and exactly <em>why</em>.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- The Pain -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-red-500/50">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i data-lucide="x-circle" class="text-red-400 w-6 h-6 mr-3"></i> The "Status Quo" Pain</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i data-lucide="history" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Rearview Mirror Analytics</strong>
+                                    Standard HR dashboards only display historical turnover rates. By the time the data is analyzed, the talent has already walked out the door.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-cardbg p-2 rounded text-red-400 mt-1"><i data-lucide="brain-cog" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-white block mb-1">Data Overload, No Context</strong>
+                                    Even if HR teams try to predict flight risk, parsing through raw variables (compensation, age, manager changes) is complex and lacks a clear, actionable narrative.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- The Pivot -->
+                    <div class="glass-card rounded-2xl p-8 border-t-4 border-t-cyber glow-border bg-cardbg/90">
+                        <h4 class="text-xl font-bold text-white mb-6 flex items-center"><i data-lucide="sparkles" class="text-cyber w-6 h-6 mr-3"></i> The BNB Reality</h4>
+                        <ul class="space-y-6 text-gray-300">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i data-lucide="telescope" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">Proactive Predictions</strong>
+                                    Machine learning identifies flight risks at the enterprise, team, and individual levels before they happen, allowing for targeted retention interventions.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-navy p-2 rounded text-cyber mt-1"><i data-lucide="message-square-text" class="w-5 h-5"></i></div>
+                                <div>
+                                    <strong class="text-cyber block mb-1">GenAI "Explanation Brain"</strong>
+                                    It doesn't just give a risk score. The app uses Generative AI to instantly translate complex risk factors into clear, expert-informed narratives (e.g., "Risk is driven by low pay bands in the Sales org").
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Architecture & ICP -->
+        <section id="slide-3" class="snap-slide flex flex-col justify-center p-10">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Qualification & Scope</h2>
+                    <h3 class="text-4xl font-bold text-white">Technical Architecture</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- ICP -->
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="w-12 h-12 bg-cardbg rounded-full flex items-center justify-center mb-4 border border-cyber/30">
+                            <i data-lucide="target" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Ideal Customer Profile</h4>
+                        <p class="text-sm text-gray-400 mb-4">Mid-to-large enterprises, particularly in highly competitive sectors (Tech, Sales, Healthcare), where the cost of replacing specialized talent is exceptionally high.</p>
+                        <div class="bg-green-900/20 border border-green-500/30 p-3 rounded-lg">
+                            <p class="text-xs text-green-400 font-semibold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-4 h-4"></i> REQUIRED SKUs</p>
+                            <p class="text-sm text-white mt-1">Core HCM, Talent Optimization</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Breakdown -->
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2 border-l-4 border-l-cyber bg-gradient-to-r from-cardbg to-navy">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-navy rounded-xl glow-border flex items-center justify-center">
+                                <i data-lucide="settings" class="text-cyber w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold text-white">Under the Hood</h4>
+                                <p class="text-sm text-cyber">How the predictions integrate with Workday.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="database" class="text-gray-500 w-4 h-4"></i> Native Data Foundation</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Built on Workday Extend, the app ingests live Workday data (compensation, tenure, job profile, location, performance history) to feed its external Machine Learning models.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="cpu" class="text-gray-500 w-4 h-4"></i> Generative AI Interpretation</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Instead of leaving users to guess what the charts mean, the app utilizes an integrated GenAI model to instantly write natural-language summaries of the driving risk factors.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="lock" class="text-gray-500 w-4 h-4"></i> Strict Security Inheritance</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">Only roles with specific permissions (e.g., HRBPs, Talent Acquisition, or Direct Managers) can access the 'Attrition Insights' task or the 'Employee Risk Tab' on a worker's profile.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-bold text-white text-sm flex items-center gap-2"><i data-lucide="user-search" class="text-gray-500 w-4 h-4"></i> Individual Risk Plotting</h5>
+                                <p class="text-xs text-gray-400 leading-relaxed">The app provides a "Risk Contribution Plot" at the individual level, visually weighing exactly which specific factors are increasing or decreasing a single employee's flight risk.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: ROI & Key Benefits -->
+        <section id="slide-4" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-6xl mx-auto w-full">
+                <div class="mb-12">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Business Impact</h2>
+                    <h3 class="text-4xl font-bold text-white">Return on Investment</h3>
+                    <p class="text-gray-400 mt-4 max-w-3xl">Replacing an employee can cost up to 2x their annual salary. Attrition Insights provides the intelligence needed to deploy retention strategies before the resignation letter is signed.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="piggy-bank" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Preserve Capital</h4>
+                        <p class="text-sm text-gray-400">Directly saves organizations millions by reducing the recruitment, onboarding, and lost productivity costs associated with high turnover.</p>
+                    </div>
+                    <!-- Benefit 2 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="crosshair" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Targeted Interventions</h4>
+                        <p class="text-sm text-gray-400">Allows HR to move away from blanket "culture" initiatives and deploy targeted retention bonuses or development plans exactly where they are needed.</p>
+                    </div>
+                    <!-- Benefit 3 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="user-check" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Empower HRBPs</h4>
+                        <p class="text-sm text-gray-400">Transforms HR Business Partners from reactive administrators into strategic advisors armed with actionable, data-backed insights.</p>
+                    </div>
+                    <!-- Benefit 4 -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-cyber hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center mb-5 border border-cyber/30">
+                            <i data-lucide="bot" class="text-cyber w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2">Accessible Analytics</h4>
+                        <p class="text-sm text-gray-400">The GenAI layer removes the need for data scientists. Managers and HR instantly understand the "why" in plain, conversational English.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 glass-card p-8 rounded-2xl flex items-center justify-between bg-gradient-to-r from-cardbg to-navy">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">The Strategic Value</h4>
+                        <p class="text-sm text-gray-300 max-w-4xl">Attrition Insights doesn't just deliver a dashboard; it delivers a narrative. By combining advanced predictive algorithms with Generative AI storytelling, organizations can finally demystify the complex web of reasons why their best people leave.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Demo Playbook (VISUAL LAYOUT) -->
+        <section id="slide-5" class="snap-slide flex flex-col justify-center p-10 overflow-y-auto">
+            <div class="max-w-7xl mx-auto w-full py-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Execution Guide</h2>
+                        <h3 class="text-4xl font-bold text-white">Consultant Demo Playbook</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-5 py-3 bg-cardbg rounded-xl border border-gray-700 text-sm font-bold text-gray-300 shadow-lg">
+                            <i data-lucide="timer" class="text-cyber w-5 h-5 inline mr-2 align-middle"></i> 15 min demo - 15 min Q&A
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-20">
+                    
+                    <!-- Step 1: Diagnostics -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cyber text-navy font-bold flex items-center justify-center text-xl shadow-[0_0_15px_rgba(74,242,200,0.5)]">1</div>
+                                <h4 class="font-bold text-white text-2xl">Diagnostics & Feature Importance</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Navigate to the 'Diagnostic' dashboard. Show the horizontal bar chart ranking the top contributing variables.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Instead of guessing what drives turnover, the model immediately highlights the top contributing factors for our selected group—like Supervisory Organization and Cost Center. Better yet, the integrated GenAI instantly provides a plain-text summary diagnosing these specific drivers so HR doesn't have to interpret raw charts alone."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="2_diagnosis.jpg" alt="Diagnostic Dashboard" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner" onerror="this.onerror=function(){this.onerror=null; this.src='2_diagnosis.png';}; this.src='2_diagnosis.jpeg';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Establish the "why". Show how the app moves from a broad overview to isolating the exact variables (features) pushing flight risk up or down across the filtered population.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Variable Contribution -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="3_variable_contribution.png" alt="Variable Contribution Modal" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.src='https://via.placeholder.com/800x450/06061D/4AF2C8?text=Variable+Contribution';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">This is the deep dive. Point out the color coding: Red bubbles act as 'Risk Factors' pushing employees out, while Green bubbles act as 'Retention Factors' keeping them anchored.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">2</div>
+                                <h4 class="font-bold text-white text-2xl">Variable Contribution Analysis</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Click 'View More' on a specific feature card like 'Base Pay Range Segment' to open its detailed modal.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"By clicking into a specific variable like Base Pay, we can see exactly how different segments behave. The bubble chart visually maps out which pay bands act as retention factors versus risk factors, accompanied by another AI-generated summary explaining the nuance of these specific pay ranges."</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Group Insights -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">3</div>
+                                <h4 class="font-bold text-white text-2xl">Group Insights & AI Explanations</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Navigate to the 'Insights' tab. Show the 'Get Insights' button and the 'Employees in Selection' list.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Here we see a consolidated view of the specific segments driving risk or retention for our filtered group. By using the 'Get Insights' feature, the AI surfaces potential reasons behind these trends. Below, we see the exact employees making up this group, ranked by their predicted risk level—ready for us to investigate."</p>
+                        </div>
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-cyber to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="4_get_insights.jpg" alt="Insights Dashboard" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.onerror=function(){this.onerror=null; this.src='4_get_insights.png';}; this.src='4_get_insights.jpeg';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Highlight the transition from macro-level data to actionable employee lists. Point out names like 'Jenna Lane' in the High-Risk category at the bottom of the screen.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Individual Profile -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-1 relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyber rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                            <div class="relative glass-card p-3 rounded-2xl bg-cardbg">
+                                <img src="5_employee_risk.jpg" alt="Individual Risk Profile (Jenna Lane)" class="rounded-xl w-full object-cover border border-gray-700/50 shadow-inner bg-white" onerror="this.onerror=function(){this.onerror=null; this.src='5_employee_risk.png';}; this.src='5_employee_risk.jpeg';">
+                                <div class="p-5 mt-2 bg-navy/50 rounded-xl border border-gray-800">
+                                    <p class="text-sm text-cyber font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Context</p>
+                                    <p class="text-xs text-gray-300 leading-relaxed">Show how these predictive insights are embedded directly into the native Workday Worker Profile under the 'Performance' > 'Employee Risk' tab.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-2 glass-card p-8 rounded-2xl border border-gray-700 hover:border-cyber/50 transition-colors">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full bg-cardbg text-gray-300 border-2 border-cyber font-bold flex items-center justify-center text-xl">4</div>
+                                <h4 class="font-bold text-white text-2xl">Individual Risk Profile</h4>
+                            </div>
+                            <div class="bg-black/40 p-4 rounded-lg mb-5 border-l-4 border-cyber">
+                                <span class="text-cyber font-bold text-sm uppercase tracking-wider block mb-1">Action:</span> 
+                                <span class="text-gray-300 text-sm">Click on a high-risk employee (e.g., Jenna Lane) to view her personalized 'Employee Risk' tab.</span>
+                            </div>
+                            <p class="text-base text-gray-400 italic leading-relaxed">"Finally, we bring it down to the individual. On Jenna Lane's profile, the Risk Contribution plot visually weighs her specific circumstances. We see her young age and Q1 pay band are pushing her flight risk up, while her department provides some anchoring stability. The AI translates this complex data into a clear, actionable summary for her manager to address immediately."</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: FAQs -->
+        <section id="slide-6" class="snap-slide flex flex-col justify-center p-10 bg-darknavy/50">
+            <div class="max-w-4xl mx-auto w-full">
+                <div class="mb-12 text-center">
+                    <h2 class="text-sm font-bold text-cyber uppercase tracking-widest mb-2">Defend The Pitch</h2>
+                    <h3 class="text-4xl font-bold text-white uppercase tracking-tight">Frequently Asked Questions (FAQ's)</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Where does the text in the "Summary" sections come from?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                The narrative summaries provided on the Diagnostic, Insights, and Employee Risk Detail pages are automatically generated by an integrated Generative AI model. The AI analyzes the specific data patterns presented in the charts and attempts to provide a clear, concise interpretation in natural language.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Is the predicted risk a guarantee that an employee will leave?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                No. The application provides a prediction based on historical patterns and current data. It identifies employees with a higher probability of leaving, but individual decisions are influenced by many external factors. It is a tool to guide attention and proactive intervention, not a definitive forecast.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            How often is the attrition risk data updated?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                The underlying Workday data and the resulting risk predictions are typically updated on a monthly basis, depending on the exact schedule configured by your system administrators.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="group glass-card rounded-xl border border-gray-700 p-6 cursor-pointer hover:border-cyber/50 transition-colors">
+                        <summary class="text-lg font-semibold text-white flex justify-between items-center focus:outline-none uppercase tracking-tight">
+                            Who typically has access to this application?
+                            <span class="text-cyber group-open:rotate-180 transition-transform"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                        </summary>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Due to the sensitive nature of the data, access is strictly governed by standard Workday security domains. It is usually granted to roles involved in talent management and retention, such as HR Business Partners, Talent Acquisition specialists, and Managers with direct reports.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Ensure DOM is fully loaded and safely check if lucide exists
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                console.error('Lucide library failed to load. Check your network or script tag.');
+            }
+        });
+
+        // Intersection Observer to highlight the active dot in the side navigation
+        const dots = document.querySelectorAll('.nav-dot');
+        const sections = document.querySelectorAll('.snap-slide');
+        const mainContainer = document.getElementById('presentation-container');
+
+        const observerOptions = {
+            root: mainContainer,
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.getAttribute('href') === `#${id}`) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
